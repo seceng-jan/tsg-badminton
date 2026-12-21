@@ -1,16 +1,16 @@
 {
   "board": [
-    "TODO: Name, Funktion (z. B. Vorstandssprecher/in)",
-    "TODO: Name, Funktion",
-    "TODO: Name, Funktion"
+    "Ludger Böhmer (Hauptgeschäftsführer)",
+    "Elke Althäuser (Vorstandssprecherin)",
+    "Bärbel Stahlhut (Schatzmeisterin)"
   ],
   "boardAddress": "jeweils Im Baumhof 20, 45549 Sprockhövel",
   "register": "Vereinsregister VR 30377, Amtsgericht Essen",
   "responsible": [
-    "TODO: Name",
-    "TODO: Anschrift"
+    "Jan Thoma",
+    "c/o TSG 1881 Sprockhövel e.V.",
+    "Im Baumhof 20, 45549 Sprockhövel"
   ],
-  "dpo": "TODO: Kontaktdaten des/der Datenschutzbeauftragten des Hauptvereins (falls vorhanden) – sonst diesen Absatz entfernen",
-  "mailHost": "TODO: Name und Anschrift des E-Mail-Anbieters bzw. Server-Hosters (z. B. STRATO)",
+  "mailHost": "STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin",
   "updated": "Dezember 2026"
 }
