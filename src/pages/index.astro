@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
 import MatchRow from '../components/MatchRow.astro';
@@ -9,6 +10,7 @@ import logo from '../assets/tsg.png';
 import { getArticles } from '../lib/news';
 import { current, seasons, matchDate, teamLabel } from '../lib/results';
 import training from '../data/training.json';
+const stories = new Set((await getCollection('matches')).map((m) => m.data.match));
 
 const articles = (await getArticles()).slice(0, 4);
 const matches = current?.matches ?? [];
@@ -104,7 +106,7 @@ const fmtShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-di
                 </div>
               )}
             </div>
-            <div>{recent.map((m) => <MatchRow match={m} teamName={teamName(m.team)} />)}</div>
+            <div>{recent.map((m) => <MatchRow match={m} teamName={teamName(m.team)} hasStory={stories.has(m.id)} />)}</div>
           </div>
         )}
       </div>

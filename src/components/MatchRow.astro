@@ -24,7 +24,7 @@ const note = cancelled ? 'annulliert' : noResult ? 'kein Ergebnis' : m.walkover 
     <span class:list={{ own: m.homeOwn }}>{name(m.home, m.homeOwn)}</span>
     <span class="row__sep">–</span>
     <span class:list={{ own: !m.homeOwn }}>{name(m.away, !m.homeOwn)}</span>
-    {hasStory && <span class="row__story">Bericht</span>}
+    {hasStory && <span class="row__story">Spielbericht <span aria-hidden="true">→</span></span>}
   </span>
   <span class="row__score">{m.score ? <><span data-count={h}>{h}</span>:<span data-count={a}>{a}</span></> : noResult ? '–' : <span class="row__ha">{m.homeOwn ? 'Heim' : 'Auswärts'}</span>}</span>
   <span class="row__res">{m.result ? resText[m.result] : ''}{note && <small>{note}</small>}</span>
@@ -51,7 +51,9 @@ const note = cancelled ? 'annulliert' : noResult ? 'kein Ergebnis' : m.walkover 
   .row__match { min-width: 0; }
   .row__match .own { font-weight: 700; color: var(--navy-deep); }
   .row__sep { color: var(--muted); margin: 0 0.3rem; }
-  .row__story { margin-left: 0.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); border-bottom: 2px solid var(--gold); }
+  .row__story { display: inline-block; margin-left: 0.6rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--gold); color: var(--navy-deep); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; vertical-align: 0.1em; transition: transform 0.2s; }
+  .row:hover .row__story { transform: translateX(2px); }
+  @media (max-width: 640px) { .row__story { margin: 0.25rem 0 0; display: table; } }
   .row__score { font: 700 1.55rem/1 var(--display); color: var(--res); text-align: center; font-variant-numeric: tabular-nums; }
   .row--open .row__score { color: var(--muted); }
   .row__ha { font: 600 0.72rem var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
