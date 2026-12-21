@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/tsg.png';
+const { active = '' } = Astro.props;
+const main = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/aktuelles/', label: 'Aktuelles', key: 'aktuelles' },
+  { href: '/training/', label: 'Training', key: 'training' },
+  { href: '/mannschaften/', label: 'Mannschaften', key: 'mannschaften' },
+];
+const legal = [
+  { href: '/datenschutz/', label: 'Datenschutz', key: 'datenschutz' },
+  { href: '/impressum/', label: 'Impressum', key: 'impressum' },
+];
+---
+<header class="nav" data-nav transition:persist>
+  <div class="nav__inner">
+    <a href="/" class="nav__brand" aria-label="Startseite">
+      <Image src={logo} alt="" height={96} class="nav__logo" loading="eager" />
+      <span><small>TSG Sprockhövel</small>Badminton</span>
+    </a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <ul>
+        {main.map((l) => <li><a href={l.href} data-key={l.key} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+      <ul class="nav__legal">
+        {legal.map((l) => <li><a href={l.href} data-key={l.key} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="sr-only">Menü</span><i></i><i></i><i></i>
+    </button>
+  </div>
+  <div class="nav__mobile" id="mobile-menu" data-menu>
+    <ul>
+      {[...main, ...legal].map((l, i) => <li style={`--i:${i}`}><a href={l.href} data-key={l.key} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  :global(.nav.is-scrolled) {
+    background: rgb(255 255 255 / 85%);
+    backdrop-filter: saturate(1.6) blur(14px);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  }
+  .nav__inner {
+    width: var(--wrap); margin-inline: auto; height: var(--nav-h);
+    display: flex; align-items: center; gap: 2rem;
+    transition: height 0.4s var(--ease);
+  }
+  :global(.nav.is-scrolled) .nav__inner { height: 56px; }
+  .nav__brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--navy-deep); }
+  .nav__logo { height: 46px; width: auto; transition: height 0.4s var(--ease); }
+  :global(.nav.is-scrolled) .nav__logo { height: 38px; }
+  .nav__brand span { font: 700 1.25rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+  .nav__brand small { display: block; font: 600 0.62rem/1.4 var(--font); letter-spacing: 0.16em; color: var(--muted); }
+  .nav__links { flex: 1; display: flex; justify-content: space-between; align-items: center; }
+  .nav__links ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+  .nav__links a {
+    position: relative; display: block; padding: 0.4rem 0;
+    color: #6b7280; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav__links a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease);
+  }
+  .nav__links a:hover, .nav__links a[aria-current='page'] { color: var(--navy-deep); }
+  .nav__links a:hover::after, .nav__links a[aria-current='page']::after { transform: scaleX(1); }
+  .nav__legal a { font-weight: 600; }
+  .nav__toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
+  .nav__toggle i { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--navy); transition: transform 0.4s var(--ease), opacity 0.3s; }
+  .nav__toggle i:nth-child(2) { top: 15px; } .nav__toggle i:nth-child(3) { top: 21px; } .nav__toggle i:nth-child(4) { top: 27px; }
+  .nav__toggle[aria-expanded='true'] i:nth-child(2) { transform: translateY(6px) rotate(45deg); }
+  .nav__toggle[aria-expanded='true'] i:nth-child(3) { opacity: 0; }
+  .nav__toggle[aria-expanded='true'] i:nth-child(4) { transform: translateY(-6px) rotate(-45deg); }
+  .nav__mobile { display: none; }
+
+  @media (max-width: 900px) {
+    .nav__links { display: none; }
+    .nav__toggle { display: block; }
+    .nav__mobile { display: block; overflow: hidden; max-height: 0; background: #fff; transition: max-height 0.5s var(--ease); }
+    :global(.nav.menu-open) .nav__mobile { max-height: 80vh; }
+    .nav__mobile ul { list-style: none; margin: 0; padding: 0.25rem 1.25rem 1.25rem; }
+    .nav__mobile li { opacity: 0; transition: opacity 0.4s; transition-delay: calc(var(--i) * 40ms); }
+    :global(.nav.menu-open) .nav__mobile li { opacity: 1; }
+    .nav__mobile a { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--line); color: var(--navy-deep); text-decoration: none; font: 600 1.3rem/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav__mobile a[aria-current='page'] { color: var(--navy); box-shadow: inset 3px 0 0 var(--gold); padding-left: 0.75rem; }
+  }
+</style>

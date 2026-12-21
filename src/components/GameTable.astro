@@ -1,0 +1,52 @@
+---
+/** Individual games of one team match: discipline and sets, coloured from TSG's point of view. */
+import { type Game, type Match, disciplineName } from '../lib/results';
+interface Props { games: Game[]; match: Match }
+const { games, match: m } = Astro.props;
+const us = m.homeOwn ? 'h' : 'a';
+---
+<div class="games">
+  <div class="games__head">
+    <span>Disziplin</span><span>Sätze <small>(Heim : Gast)</small></span><span></span>
+  </div>
+  <ol>
+    {games.map((g) => {
+      const res = g.w === null ? null : g.w === us ? 'win' : 'loss';
+      return (
+        <li class:list={['game', res && `res-${res}`]}>
+          <span class="game__d">{disciplineName(g.d)}</span>
+          <span class="game__sets">
+            {g.sets.length ? g.sets.map(([h, a]) => <span class:list={{ ours: (us === 'h' ? h > a : a > h) }}>{h}:{a}</span>) : <span class="muted">–</span>}
+            {g.note && <em>{g.note}</em>}
+          </span>
+          <span class="game__res">{res === 'win' ? 'gewonnen' : res === 'loss' ? 'verloren' : ''}</span>
+        </li>
+      );
+    })}
+  </ol>
+  <p class="games__note">
+    Aus Datenschutzgründen nennen wir hier keine Namen. Wer gespielt hat, steht auf{' '}<a href={m.url} target="_blank" rel="noopener noreferrer">turnier.de ↗</a>.
+  </p>
+</div>
+<style>
+  .games { margin-bottom: 2.5rem; }
+  .games__head, .game { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr 6rem; gap: 1rem; align-items: center; }
+  .games__head { padding: 0 0.9rem 0.45rem 1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--navy-deep); }
+  .games__head small { font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+  .games ol { list-style: none; margin: 0; padding: 0; }
+  .game { --res: var(--line-strong); --res-bg: transparent; padding: 0.6rem 0.9rem 0.6rem 1rem; border-bottom: 1px solid var(--line); background: var(--res-bg); box-shadow: inset 4px 0 0 var(--res); font-size: 0.95rem; }
+  .game.res-win { --res: var(--win); --res-bg: var(--win-bg); }
+  .game.res-loss { --res: var(--loss); --res-bg: var(--loss-bg); }
+  .game__d { font-weight: 600; color: var(--navy-deep); }
+  .game__sets { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: baseline; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .game__sets .ours { color: var(--ink); font-weight: 700; }
+  .game__sets em { font-style: normal; font-size: 0.8rem; color: var(--muted); }
+  .game__res { text-align: right; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--res); }
+  .games__note { margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 560px) {
+    .games__head { display: none; }
+    .game { grid-template-columns: 1fr auto; row-gap: 0.15rem; }
+    .game__sets { grid-column: 1; grid-row: 2; }
+    .game__res { grid-row: 1 / span 2; grid-column: 2; }
+  }
+</style>

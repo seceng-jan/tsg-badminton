@@ -1,0 +1,28 @@
+<dialog class="lb" data-lightbox aria-label="Bildansicht">
+  <figure class="lb__stage">
+    <img class="lb__img" alt="" data-lb-img />
+    <figcaption class="lb__cap" data-lb-cap></figcaption>
+  </figure>
+  <div class="lb__count" data-lb-count></div>
+  <button class="lb__btn lb__close" data-lb-close aria-label="Schließen">✕</button>
+  <button class="lb__btn lb__prev" data-lb-prev aria-label="Vorheriges Bild">‹</button>
+  <button class="lb__btn lb__next" data-lb-next aria-label="Nächstes Bild">›</button>
+</dialog>
+
+<style>
+  .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; }
+  .lb::backdrop { background: rgb(10 14 24 / 92%); backdrop-filter: blur(6px); }
+  .lb[open] { animation: lb-in 0.35s var(--ease); }
+  .lb__stage { position: absolute; inset: 3.5rem 4.5rem 4.5rem; margin: 0; display: grid; place-items: center; touch-action: pan-y; }
+  .lb__img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 30px 80px rgb(0 0 0 / 50%); transition: opacity 0.25s, transform 0.35s var(--ease); }
+  .lb__img.is-swapping { opacity: 0; transform: scale(0.97); }
+  .lb__cap { position: fixed; left: 0; right: 0; bottom: 1.25rem; text-align: center; font-size: 0.95rem; color: rgb(255 255 255 / 85%); padding-inline: 1rem; }
+  .lb__count { position: fixed; top: 1.25rem; left: 1.5rem; font: 600 0.85rem var(--font); letter-spacing: 0.1em; opacity: 0.7; }
+  .lb__btn { position: fixed; border: 0; width: 48px; height: 48px; border-radius: 50%; background: rgb(255 255 255 / 12%); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; transition: background 0.2s, transform 0.3s var(--ease); }
+  .lb__btn:hover { background: rgb(255 255 255 / 24%); }
+  .lb__close { top: 1rem; right: 1rem; font-size: 1.1rem; }
+  .lb__prev { left: 1rem; top: 50%; translate: 0 -50%; }
+  .lb__next { right: 1rem; top: 50%; translate: 0 -50%; }
+  @media (max-width: 640px) { .lb__stage { inset: 3.5rem 0.5rem 4.5rem; } .lb__prev, .lb__next { top: auto; bottom: 3.6rem; translate: none; } }
+  @keyframes lb-in { from { opacity: 0; } }
+</style>

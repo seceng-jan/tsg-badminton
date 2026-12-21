@@ -1,0 +1,9 @@
+---
+id: 26
+title: "Saisonvorbereitung auf Hochtouren"
+date: 2024-08-18
+author: "Jan Philipp Thoma"
+format: html
+---
+
+<p>Bei den Badmintonspielerinnen und -spielern der TSG laufen die Vorbereitungen für die neue Saison bereits auf Hochtouren. Das Training zur Vorbereitung auf die neue Saison ist nach der Sommerpause bereits wieder in vollem Gange. Wie in der vergangenen Saison wird die TSG auch in dieser Saison mit zwei Mannschaften an den Start gehen. Die erste Mannschaft tritt dabei in der Bezirksklasse an, während die zweite Mannschaft erneut in der Kreisklasse auf Punktejagd gehen wird. Beide Teams fiebern bereits dem Saisonauftakt entgegen, der Ende August mit einem gemeinsamen Heimspiel gegen die dritte beziehungsweise fünfte Mannschaft der SG CBC Barmer stattfinden wird.</p><p>Trotz verletzungsbedingter Ausfälle gehen die Mannschaften der TSG selbstbewusst in die neue Saison. Insbesondere die zweite Mannschaft, die in ihrer Debütsaison einen starken zweiten Platz in der Kreisklasse erreicht hat, möchte an die positive Entwicklung anknüpfen. Während der letzten Saison zeigte die Mannschaft einen deutlichen Aufwärtstrend, bei dem sie die letzten vier Spiele zum Teil deutlich für sich entscheiden konnte. Diese Erfolgsserie soll nun in der neuen Saison fortgesetzt werden und im besten Falle zum Aufstieg führen.</p><p>Für die erste Mannschaft verlief die vergangene Saison leider weniger erfolgreich. Trotz vieler knapper und hart umkämpfter Spiele musste sich das Team letztlich mit dem Abstieg abfinden. Doch davon lassen sich die Spielerinnen und Spieler nicht entmutigen. Ganz im Gegenteil: In der Bezirksklasse will die Mannschaft nun wieder voll durchstarten, die gemachten Erfahrungen nutzen und in dieser Saison im oberen Bereich der Tabelle mitspielen. Das klare Ziel ist es, in der neuen Spielzeit eine deutlich bessere Platzierung zu erreichen und möglicherweise den direkten Wiederaufstieg zu schaffen. </p>

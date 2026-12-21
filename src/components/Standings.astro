@@ -1,0 +1,25 @@
+---
+import type { Standing } from '../lib/results';
+const { rows } = Astro.props as { rows: Standing[] };
+---
+<div class="table-scroll">
+  <table class="data standings">
+    <thead><tr><th>#</th><th>Mannschaft</th><th>Sp.</th><th class="hide-s">S</th><th class="hide-s">U</th><th class="hide-s">N</th><th class="hide-s">Spiele</th><th>Punkte</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class:list={{ own: r.own, up: r.zone === 'up', down: r.zone === 'down' }}>
+          <td class="pos">{r.pos}</td><td>{r.team}</td><td>{r.played}</td>
+          <td class="hide-s">{r.won}</td><td class="hide-s">{r.draw}</td><td class="hide-s">{r.lost}</td><td class="hide-s">{r.games}</td>
+          <td><strong>{r.points}</strong></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .standings tr.own td { background: var(--gold-soft); font-weight: 700; }
+  .pos { font-weight: 700; width: 2.5rem; }
+  .standings tr.up .pos { color: var(--win); box-shadow: inset 3px 0 0 var(--win); }
+  .standings tr.down .pos { color: var(--loss); box-shadow: inset 3px 0 0 var(--loss); }
+  @media (max-width: 560px) { .hide-s { display: none; } }
+</style>

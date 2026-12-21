@@ -1,0 +1,83 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ArticleBody from '../../components/ArticleBody.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getArticles, articleSlug, fmtDate, plainText, readingMinutes, type Article } from '../../lib/news';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((a, i) => ({ params: { slug: articleSlug(a) }, props: { article: a, newer: all[i - 1], older: all[i + 1] } }));
+}
+const { article, newer, older } = Astro.props as { article: Article; newer?: Article; older?: Article };
+const d = article.data;
+const seed = d.id;
+const coverFirst = d.cover && seed % 3 !== 2; // vary: big cover header or inline cover
+const coverFull = d.cover ? (await getImage({ src: d.cover, width: Math.min(2000, d.cover.width), format: 'webp' })).src : '';
+---
+<Base title={d.title} description={plainText(article.body ?? '', 160)} image={d.cover ?? d.galleries[0]?.images[0]?.src} active="aktuelles">
+  <article>
+    <header class:list={['ahead', { 'ahead--image': coverFirst }]}>
+      {coverFirst && d.cover ? (
+        <div class="ahead__img" transition:name={`cover-${d.id}`}>
+          <Image src={d.cover} alt="" widths={[640, 1024, 1600, 2000]} sizes="100vw" loading="eager" data-parallax="0.18" />
+        </div>
+      ) : (
+        <div class="ahead__plain"></div>
+      )}
+      <div class="wrap ahead__text">
+        <p class="eyebrow reveal">Aktuelles · {readingMinutes(article.body ?? '')} Min. Lesezeit</p>
+        <h1 class="reveal" transition:name={`title-${d.id}`}>{d.title}</h1>
+        <p class="ahead__meta reveal" style="--d:120ms">
+          <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time> · {d.author}
+          {d.updated && <> · aktualisiert {fmtDate(d.updated)}</>}
+        </p>
+      </div>
+    </header>
+
+    <div class="narrow abody">
+      {d.cover && !coverFirst && (
+        <figure class="inline-cover reveal">
+          <button data-lb={`a${d.id}`} data-full={coverFull} data-caption="" aria-label="Bild vergrößern">
+            <Image src={d.cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 400px" />
+          </button>
+        </figure>
+      )}
+      <ArticleBody body={article.body ?? ''} format={d.format} galleries={d.galleries} seed={seed} group={`a${d.id}`} dropcap />
+
+
+      <p class="item-id">Beitrag A{d.id}</p>
+    </div>
+  </article>
+
+  <section class="section more">
+    <div class="wrap">
+      <h2 class="reveal">Weitere Beiträge</h2>
+      <div class="more__grid">
+        {newer && <NewsCard article={newer} />}
+        {older && <NewsCard article={older} delay={90} />}
+      </div>
+      <p><a class="arrow-link" href="/aktuelles/">Alle Meldungen <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ahead { position: relative; color: #fff; background: var(--navy-deep); overflow: hidden; }
+  .ahead__img, .ahead__plain { position: absolute; inset: 0; }
+  .ahead__img img { width: 100%; height: 115%; object-fit: cover; }
+  .ahead__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 16 30 / 35%), rgb(10 16 30 / 15%) 35%, rgb(10 16 30 / 85%)); }
+  .ahead__plain { background: var(--navy-deep); }
+  .ahead__text { position: relative; padding: calc(var(--nav-h) + 3.5rem) 0 2.8rem; }
+  .ahead--image .ahead__text { padding-top: calc(var(--nav-h) + clamp(9rem, 28vw, 20rem)); }
+  .ahead h1 { color: #fff; max-width: 22ch; font-size: clamp(2rem, 4.6vw, 3.6rem); }
+  .ahead .eyebrow { color: var(--gold); }
+  .ahead__meta { color: rgb(255 255 255 / 78%); margin: 0; }
+  .abody { padding: clamp(2rem, 5vw, 3.5rem) 0 2rem; }
+  .inline-cover { float: right; width: min(46%, 360px); margin: 0.4rem 0 1rem 1.6rem; }
+  .inline-cover button { all: unset; cursor: zoom-in; display: block; border-radius: var(--radius); overflow: hidden; }
+  .abody .item-id { clear: both; }
+  .more { background: var(--tint); }
+  .more__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 1.5rem; }
+  @media (max-width: 640px) { .more__grid { grid-template-columns: 1fr; } .inline-cover { float: none; width: 100%; margin: 0 0 1.5rem; } }
+</style>

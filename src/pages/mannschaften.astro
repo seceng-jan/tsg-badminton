@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TeamSection from '../components/TeamSection.astro';
+import SeasonArchive from '../components/SeasonArchive.astro';
+import { getCollection } from 'astro:content';
+import { seasons, current, updated, clubUrl } from '../lib/results';
+import { fmtDate } from '../lib/news';
+
+const stories = new Set((await getCollection('matches')).map((m) => m.data.match));
+const past = seasons.filter((s) => s !== current);
+---
+<Base title="Mannschaften & Ergebnisse" active="mannschaften" description="Tabellen und Ergebnisse aller Mannschaften der TSG Sprockhövel Badminton.">
+  <PageHero eyebrow={current ? `Saison ${current.label}` : 'Spielbetrieb'} title="Mannschaften & Ergebnisse"
+    intro={`Aktuelle Tabellen und alle Spiele unserer Mannschaften – automatisch von turnier.de übernommen${updated ? `, Stand ${fmtDate(updated, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })} Uhr` : ''}.`}>
+    {current && (
+      <nav class="tabs reveal" style="--d:220ms" aria-label="Mannschaften">
+        {current.teams.map((t) => <a href={`#${t.key}`}>{t.name.replace('TSG Sprockhövel ', 'TSG ')}</a>)}
+        {past.length > 0 && <a href="#archiv">Frühere Saisons</a>}
+      </nav>
+    )}
+  </PageHero>
+
+  {!current && <section class="section"><div class="wrap"><p>Die Ergebnisse werden gerade geladen. Schau bald wieder vorbei!</p></div></section>}
+
+  {current?.teams.map((t, ti) => <TeamSection season={current} team={t} tint={ti % 2 === 1} stories={stories} />)}
+
+  {past.length > 0 && (
+    <section class="section" id="archiv">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">Archiv · {past.length} Saisons</p>
+            <h2 class="reveal">Frühere Saisons</h2>
+          </div>
+          <p class="legend reveal"><span class="w">Siege</span><span class="d">Remis</span><span class="l">Niederlagen</span></p>
+        </div>
+        <SeasonArchive seasons={past} />
+      </div>
+    </section>
+  )}
+  {clubUrl && <p class="wrap src-all"><a href={clubUrl} target="_blank" rel="noopener">Alle Daten: Vereinsseite auf turnier.de ↗</a></p>}
+</Base>
+<style>
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.6rem; }
+  .tabs a { color: rgb(255 255 255 / 85%); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: border-color 0.2s, color 0.2s; }
+  .tabs a:hover { color: #fff; border-color: var(--gold); }
+  #archiv { scroll-margin-top: 56px; }
+  .legend { margin: 0; display: flex; gap: 0.9rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .legend span::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.35rem; vertical-align: -1px; }
+  .legend .w { color: var(--win); } .legend .w::before { background: var(--win); }
+  .legend .d { color: var(--draw); } .legend .d::before { background: var(--draw); }
+  .legend .l { color: var(--loss); } .legend .l::before { background: var(--loss); }
+  .src-all { padding: 0 0 3rem; font-size: 0.9rem; }
+</style>

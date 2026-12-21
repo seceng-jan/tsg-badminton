@@ -1,0 +1,229 @@
+/* Client-side UI behaviour. Runs on every page (also after view transitions). */
+
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
+  Array.from(root.querySelectorAll<T>(sel as any)) as T[];
+
+/* ------------------------------------------------------------------ nav */
+function navState() {
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (!nav) return;
+  nav.classList.toggle('is-scrolled', window.scrollY > 24);
+}
+
+function navActive() {
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (!nav) return;
+  const key = document.body.dataset.active ?? '';
+  $$<HTMLAnchorElement>('a[data-key]', nav).forEach((a) => {
+    if (a.dataset.key === key) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  nav.classList.remove('menu-open');
+  nav.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+}
+
+/* ------------------------------------------------------------------ reveal */
+let revealObs: IntersectionObserver | undefined;
+function reveal() {
+  revealObs?.disconnect();
+  const els = $$('.reveal:not(.is-in)');
+  if (reduced() || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
+  revealObs = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); revealObs!.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach((e) => revealObs!.observe(e));
+}
+
+/* ------------------------------------------------------------------ count-up */
+function countUp() {
+  const els = $$('[data-count]');
+  const run = (el: HTMLElement) => {
+    const to = Number(el.dataset.count);
+    if (reduced() || !Number.isFinite(to)) { el.textContent = String(to); return; }
+    const t0 = performance.now(), dur = 900 + to * 40;
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const obs = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { run(e.target as HTMLElement); obs.unobserve(e.target); }
+  });
+  els.forEach((e) => obs.observe(e));
+}
+
+/* ------------------------------------------------------------------ upcoming / countdown */
+function timeline() {
+  const now = Date.now();
+  $$('[data-when]').forEach((el) => {
+    const past = new Date(el.dataset.when!).getTime() < now - 3 * 3600e3;
+    el.classList.toggle('is-past', past);
+    el.classList.toggle('is-upcoming', !past);
+  });
+  // lists that only show the first N upcoming entries
+  $$('[data-upcoming-list]').forEach((list) => {
+    const n = Number(list.dataset.upcomingList || 3);
+    const items = $$('[data-when]', list);
+    let shown = 0;
+    items.forEach((i) => {
+      const show = i.classList.contains('is-upcoming') && shown < n;
+      if (show) shown++;
+      i.hidden = !show;
+    });
+    const empty = list.closest('section')?.querySelector<HTMLElement>('[data-upcoming-empty]');
+    if (empty) empty.hidden = shown > 0;
+  });
+  const cd = document.querySelector<HTMLElement>('[data-countdown]');
+  if (cd) {
+    const first = $$('[data-upcoming-list] [data-when]').find((i) => !i.hidden && i.classList.contains('is-upcoming'));
+    const box = cd.closest<HTMLElement>('[data-countdown-box]');
+    if (!first) { if (box) box.hidden = true; return; }
+    const target = new Date(first.dataset.when!).getTime();
+    const label = cd.querySelector('[data-countdown-label]');
+    if (label) label.textContent = first.dataset.label ?? '';
+    const meta = cd.querySelector('[data-countdown-meta]');
+    if (meta) meta.textContent = first.dataset.meta ?? '';
+    const link = cd.querySelector<HTMLAnchorElement>('[data-countdown-link]');
+    if (link && first.dataset.href) link.href = first.dataset.href;
+    // the featured match is not repeated in the "Danach" list
+    first.hidden = true;
+    const after = first.closest<HTMLElement>('[data-upcoming-list]')?.parentElement;
+    if (after) after.hidden = !$$('[data-when]', first.parentElement!).some((i) => !i.hidden);
+    const tick = () => {
+      const d = Math.max(0, target - Date.now());
+      const parts = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];
+      $$('[data-cd]', cd).forEach((el, i) => (el.textContent = String(parts[i]).padStart(2, '0')));
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    document.addEventListener('astro:before-swap', () => clearInterval(id), { once: true });
+  }
+}
+
+/* ------------------------------------------------------------------ parallax */
+let parallaxEls: HTMLElement[] = [];
+function parallax() {
+  parallaxEls = reduced() ? [] : $$('[data-parallax]');
+  onScroll();
+}
+function onScroll() {
+  navState();
+  const y = window.scrollY;
+  for (const el of parallaxEls) {
+    const k = Number(el.dataset.parallax || 0.3);
+    el.style.transform = `translate3d(0, ${y * k}px, 0)`;
+  }
+}
+
+/* ------------------------------------------------------------------ carousel */
+function carousels() {
+  $$('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const slides = $$('[data-slide]', root);
+    const dots = $$('[data-dot]', root);
+    const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth, behavior: reduced() ? 'auto' : 'smooth' });
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(idx() - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(idx() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    const sync = () => { const i = idx(); dots.forEach((d, j) => d.classList.toggle('is-active', i === j)); slides.forEach((s, j) => s.classList.toggle('is-active', i === j)); };
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    sync();
+  });
+}
+
+/* ------------------------------------------------------------------ lightbox */
+let lb: { items: HTMLElement[]; i: number } | null = null;
+function lbShow(i: number) {
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (!dlg || !lb) return;
+  lb.i = (i + lb.items.length) % lb.items.length;
+  const it = lb.items[lb.i];
+  const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  img.classList.add('is-swapping');
+  const next = new Image();
+  next.src = it.dataset.full!;
+  const apply = () => {
+    img.src = next.src;
+    img.alt = it.dataset.caption || '';
+    img.classList.remove('is-swapping');
+  };
+  next.decode().then(apply, apply);
+  dlg.querySelector('[data-lb-cap]')!.textContent = it.dataset.caption || '';
+  dlg.querySelector('[data-lb-count]')!.textContent = lb.items.length > 1 ? `${lb.i + 1} / ${lb.items.length}` : '';
+  dlg.querySelectorAll<HTMLElement>('[data-lb-prev],[data-lb-next]').forEach((b) => (b.hidden = lb!.items.length < 2));
+  // preload neighbour
+  const n = lb.items[(lb.i + 1) % lb.items.length];
+  if (n) new Image().src = n.dataset.full!;
+}
+function lbOpen(el: HTMLElement) {
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (!dlg) return;
+  const items = $$(`[data-lb="${el.dataset.lb}"]`).filter((x, i, a) => a.findIndex((y) => y.dataset.full === x.dataset.full) === i);
+  lb = { items, i: Math.max(0, items.findIndex((x) => x.dataset.full === el.dataset.full)) };
+  lbShow(lb.i);
+  dlg.showModal();
+}
+
+/* ------------------------------------------------------------------ OSM map (2-click) */
+function maps() {
+  $$('[data-osm]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const { lat, lng } = box.dataset as { lat: string; lng: string };
+      const d = 0.006;
+      const f = document.createElement('iframe');
+      f.title = 'Karte der Glückaufhalle (OpenStreetMap)';
+      f.loading = 'lazy';
+      f.src = `https://www.openstreetmap.org/export/embed.html?bbox=${+lng - d * 1.6}%2C${+lat - d}%2C${+lng + d * 1.6}%2C${+lat + d}&layer=mapnik&marker=${+lat}%2C${+lng}`;
+      box.replaceChildren(f);
+      box.classList.add('is-live');
+    }, { once: true });
+  });
+}
+
+/* ------------------------------------------------------------------ global, bound once */
+document.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  const toggle = t.closest('[data-menu-toggle]');
+  if (toggle) {
+    const nav = toggle.closest('[data-nav]')!;
+    const open = !nav.classList.contains('menu-open');
+    nav.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    return;
+  }
+  const lbEl = t.closest<HTMLElement>('[data-lb]');
+  if (lbEl) { e.preventDefault(); lbOpen(lbEl); return; }
+  if (t.closest('[data-lb-close]')) { document.querySelector<HTMLDialogElement>('[data-lightbox]')?.close(); return; }
+  if (t.closest('[data-lb-prev]')) { lbShow((lb?.i ?? 0) - 1); return; }
+  if (t.closest('[data-lb-next]')) { lbShow((lb?.i ?? 0) + 1); return; }
+  if (t.matches('[data-lightbox]')) (t as HTMLDialogElement).close(); // click on backdrop
+});
+document.addEventListener('keydown', (e) => {
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (!dlg?.open) return;
+  if (e.key === 'ArrowLeft') lbShow((lb?.i ?? 0) - 1);
+  if (e.key === 'ArrowRight') lbShow((lb?.i ?? 0) + 1);
+});
+let touchX = 0;
+document.addEventListener('touchstart', (e) => { if ((e.target as HTMLElement).closest('[data-lightbox]')) touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!(e.target as HTMLElement).closest('[data-lightbox]') || !touchX) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) lbShow((lb?.i ?? 0) + (dx < 0 ? 1 : -1));
+  touchX = 0;
+});
+window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+
+document.addEventListener('astro:page-load', () => {
+  navActive();
+  reveal();
+  countUp();
+  timeline();
+  parallax();
+  carousels();
+  maps();
+});

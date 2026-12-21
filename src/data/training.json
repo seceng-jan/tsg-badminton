@@ -1,0 +1,30 @@
+{
+  "intro": [
+    "Die TSG Sprockhövel bietet Training montags, donnerstags und freitags an. Die Trainingszeiten sind unten aufgelistet. Änderungen der Hallenzeiten werden im Bereich „Aktuelles“ angekündigt.",
+    "Neue Teilnehmer sind bei den Hobbytrainings herzlich willkommen.",
+    "Außerdem können Kinder und Jugendliche am Freitagstraining (Anfänger) ohne vorherige Anmeldung teilnehmen."
+  ],
+  "days": [
+    {
+      "day": "Montag", "weekday": 1,
+      "slots": [
+        { "time": "18.00 – 19.30 Uhr", "group": "Jugendtraining U19", "place": "Glückaufhalle 2", "tag": "jugend" },
+        { "time": "18.00 – 20.00 Uhr", "group": "Hobby", "place": "Glückaufhalle 2", "tag": "hobby" },
+        { "time": "19.30 – 21.30 Uhr", "group": "Mannschaft", "place": "Glückaufhalle 2", "tag": "team" }
+      ]
+    },
+    {
+      "day": "Donnerstag", "weekday": 4,
+      "slots": [
+        { "time": "20.00 – 21.30 Uhr", "group": "Hobby, Jugend, Mannschaft", "place": "Glückaufhalle 2", "tag": "hobby" }
+      ]
+    },
+    {
+      "day": "Freitag", "weekday": 5,
+      "slots": [
+        { "time": "17.30 – 19.00 Uhr", "group": "Jugend & Schüler (Anfänger & Fortgeschrittene)", "place": "Glückaufhalle 2", "tag": "jugend" },
+        { "time": "19.00 – 21.30 Uhr", "group": "Mannschaft", "place": "Glückaufhalle 2", "tag": "team" }
+      ]
+    }
+  ]
+}

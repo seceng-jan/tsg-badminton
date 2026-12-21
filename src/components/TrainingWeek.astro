@@ -1,0 +1,32 @@
+---
+import training from '../data/training.json';
+const tagLabel: Record<string, string> = { jugend: 'Jugend', hobby: 'Hobby', team: 'Mannschaft' };
+---
+<div class="week">
+  {training.days.map((d, i) => (
+    <div class="day reveal" style={`--d:${i * 100}ms`}>
+      <h3>{d.day}</h3>
+      <ul>
+        {d.slots.map((s) => (
+          <li class={`slot slot--${s.tag}`}>
+            <span class="slot__time">{s.time}</span>
+            <span class="slot__group">{s.group}</span>
+            <span class="slot__place">{s.place} · <em>{tagLabel[s.tag]}</em></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+<style>
+  .week { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .day h3 { font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.05em; padding-bottom: 0.6rem; margin-bottom: 0; border-bottom: 2px solid var(--navy-deep); display: flex; align-items: baseline; gap: 0.6rem; }
+  .day ul { list-style: none; margin: 0; padding: 0; }
+  .slot { --c: var(--navy-soft); display: grid; gap: 0.1rem; padding: 0.85rem 0 0.85rem 0.9rem; border-bottom: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--c); }
+  .slot--jugend { --c: var(--win); } .slot--hobby { --c: var(--gold); } .slot--team { --c: var(--navy); }
+  .slot__time { font: 700 1.2rem/1.2 var(--display); color: var(--navy-deep); font-variant-numeric: tabular-nums; }
+  .slot__group { font-weight: 600; font-size: 0.95rem; }
+  .slot__place { font-size: 0.82rem; color: var(--muted); }
+  .slot__place em { font-style: normal; font-weight: 600; color: var(--ink); }
+  @media (max-width: 860px) { .week { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

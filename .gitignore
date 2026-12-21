@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+server/config.toml
+
+# local only – the public repository contains just what GitHub Pages needs
+README.md
+server/
+docs/
+scripts/

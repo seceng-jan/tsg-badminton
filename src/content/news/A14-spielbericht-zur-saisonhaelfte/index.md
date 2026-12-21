@@ -1,0 +1,9 @@
+---
+id: 14
+title: "Spielbericht zur Saisonhälfte"
+date: 2021-11-05
+author: "Jan Philipp Thoma"
+format: html
+---
+
+<p>Nachdem die letztjährige Saison nach nur zwei Spieltagen abgebrochen werden musste, starteten die Spielerinnen und Spieler der TSG-Badmintonabteilung mit viel Vorfreude in die neue Saison. Aufgrund von Verletzungen und berufsbedingten Umzügen tritt die TSG in dieser Saison nur mit einer Mannschaft in der Bezirksklasse an. Die Ergebnisse können sich aber durchaus sehen lassen. Nach fünf Spieltagen steht das bisher ungeschlagene Team auf dem ersten Tabellenplatz. Das Auftaktspiel gegen TuS Bommern 3 gewann die TSG deutlich mit 7:1. Ebenfalls ein klarer Sieg mit 6:2 gelang gegen den 1. BC Dortmund 3, sowie den SSV WBG Bochum 5. Die Mannschaft des VfL Bochum (4) besiegten die Spieler mit 5-3. Lediglich gegen den VfL Eintracht Hagen (1) musste sich die Mannschaft mit einem Unentschieden zufrieden geben - hier konnte die TSG allerdings aufgrund von Krankheit im Damendoppel nicht antreten. </p><p>Besonders hervorzuheben ist die Leistung von Frank Hustert (1. HD, MX), der nach 10 Spielen noch ungeschlagen ist und nur zwei von 22 Sätzen abgeben musste. Bei den Damen überzeugte auch Tanja Dreher (DD, DE), die 9 von 10 Spielen gewann. Sowohl das Dameneinzel (Tanja Dreher), das erste Herrendoppel (Frank Hustert / Henning Uden), als auch das Mixed (Hannah Tolkemit / Frank Hustert) sind bisher ungeschlagen. Im nächsten Spiel trifft das TSG-Team auf den direkten Konkurrenten, den BC Hiddinghausen 1. Dieses Spiel entscheidet über die Tabellenführung und ist gleichzeitig das letzte Spiel der Hinrunde. Das Ziel der Mannschaft für die nächste Saison ist daher ganz klar der Aufstieg in die Bezirksliga. Auch wenn in der Rückrunde noch einige Spiele zu absolvieren sind, geht die Mannschaft gestärkt aus der Hinrunde hervor. </p>

@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { type Article, articleUrl, leadImage, plainText, fmtDate, photoCount } from '../lib/news';
+interface Props { article: Article; featured?: boolean; delay?: number }
+const { article, featured = false, delay = 0 } = Astro.props;
+const lead = leadImage(article);
+const photos = photoCount(article);
+---
+<article class:list={['teaser', 'reveal', { 'teaser--featured': featured, 'teaser--text': !lead }]} style={`--d:${delay}ms`}>
+  <a href={articleUrl(article)} class="teaser__link">
+    {lead && (
+      <div class="teaser__media">
+        <Image src={lead.src} alt="" widths={featured ? [480, 800, 1200] : [360, 560, 800]} sizes={featured ? '(max-width: 900px) 100vw, 700px' : '(max-width: 700px) 100vw, 380px'} transition:name={`cover-${article.data.id}`} />
+      </div>
+    )}
+    <div class="teaser__body">
+      <p class="teaser__meta"><time datetime={article.data.date.toISOString()}>{fmtDate(article.data.date)}</time> · {article.data.author}{photos > 1 && ` · ${photos} Fotos`}</p>
+      <h3 transition:name={`title-${article.data.id}`}>{article.data.title}</h3>
+      <p class="teaser__excerpt">{plainText(article.body ?? '', featured ? 280 : lead ? 140 : 260)}</p>
+      <span class="arrow-link">Weiterlesen <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .teaser__link { display: flex; flex-direction: column; gap: 1rem; height: 100%; text-decoration: none; color: inherit; }
+  .teaser__link:hover { color: inherit; }
+  .teaser__media { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--tint); }
+  .teaser__media img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+  .teaser__link:hover .teaser__media img { opacity: 0.88; }
+  .teaser__body { display: flex; flex-direction: column; flex: 1; }
+  .teaser--text .teaser__body { border-top: 2px solid var(--navy-deep); padding-top: 1rem; }
+  .teaser__meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem; }
+  .teaser h3 { font-size: 1.45rem; margin-bottom: 0.5rem; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color 0.25s; }
+  .teaser__link:hover h3 { text-decoration-color: var(--gold); }
+  .teaser__excerpt { font-size: 0.95rem; color: #4a5468; flex: 1; }
+  .teaser .arrow-link { color: var(--navy); }
+  .teaser--featured .teaser__link { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.2rem; align-items: center; }
+  .teaser--featured.teaser--text .teaser__link { grid-template-columns: 1fr; }
+  .teaser--featured .teaser__media { aspect-ratio: 16 / 10; }
+  .teaser--featured h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  @media (max-width: 860px) { .teaser--featured .teaser__link { display: flex; gap: 1rem; } }
+</style>

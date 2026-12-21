@@ -1,0 +1,70 @@
+---
+/** One match as a table-like row. Played matches are tinted by result. */
+import { type Match, teamLabel, matchDate } from '../lib/results';
+import { fmtDate } from '../lib/news';
+interface Props { match: Match; teamName?: string; showTeam?: boolean; hasStory?: boolean; past?: boolean }
+const { match: m, teamName = '', showTeam = true, hasStory = false, past = false } = Astro.props;
+const when = matchDate(m.date);
+const resText = { win: 'Sieg', loss: 'Niederlage', draw: 'Remis' } as const;
+const hasTime = m.date.includes('T');
+const [h, a] = m.score ? m.score.split(':') : [];
+const name = (n: string, own: boolean) => (own ? teamLabel(n) : n);
+const cancelled = m.status === 'cancelled';
+const noResult = !m.score && (cancelled || past);
+const note = cancelled ? 'annulliert' : noResult ? 'kein Ergebnis' : m.walkover ? 'kampflos' : '';
+---
+<a href={`/spiele/${m.id.toLowerCase()}/`} class:list={['row', m.result && `res-${m.result}`, { 'row--open': !m.result, 'row--void': noResult, 'row--cancelled': cancelled, 'row--noteam': !showTeam }]}
+   data-when={noResult ? undefined : when.toISOString()} data-label={`${teamLabel(m.home)} – ${teamLabel(m.away)}`}>
+  <time class="row__date" datetime={when.toISOString()}>
+    {fmtDate(when, { weekday: 'short', day: '2-digit', month: '2-digit' })}
+    {hasTime && <small>{fmtDate(when, { hour: '2-digit', minute: '2-digit' })}</small>}
+  </time>
+  {showTeam && <span class="row__team">{teamLabel(teamName)}</span>}
+  <span class="row__match">
+    <span class:list={{ own: m.homeOwn }}>{name(m.home, m.homeOwn)}</span>
+    <span class="row__sep">–</span>
+    <span class:list={{ own: !m.homeOwn }}>{name(m.away, !m.homeOwn)}</span>
+    {hasStory && <span class="row__story">Bericht</span>}
+  </span>
+  <span class="row__score">{m.score ? <><span data-count={h}>{h}</span>:<span data-count={a}>{a}</span></> : noResult ? '–' : <span class="row__ha">{m.homeOwn ? 'Heim' : 'Auswärts'}</span>}</span>
+  <span class="row__res">{m.result ? resText[m.result] : ''}{note && <small>{note}</small>}</span>
+</a>
+
+<style>
+  .row {
+    --res: var(--line-strong); --res-bg: transparent;
+    display: grid; grid-template-columns: 6.2rem 4.2rem 1fr 4.2rem 6.5rem; align-items: center; gap: 0.9rem;
+    padding: 0.7rem 0.9rem 0.7rem 1rem; border-bottom: 1px solid var(--line);
+    background: var(--res-bg); box-shadow: inset 4px 0 0 var(--res);
+    color: var(--ink); text-decoration: none; font-size: 0.95rem; line-height: 1.3;
+    transition: background 0.2s;
+  }
+  .row.res-win { --res: var(--win); --res-bg: var(--win-bg); }
+  .row.res-loss { --res: var(--loss); --res-bg: var(--loss-bg); }
+  .row.res-draw { --res: var(--draw); --res-bg: var(--draw-bg); }
+  .row--noteam { grid-template-columns: 6.2rem 1fr 4.2rem 6.5rem; }
+  .row:hover { color: var(--ink); background: color-mix(in srgb, var(--res-bg) 70%, #e9edf3); }
+  .row--open:hover { background: var(--tint); }
+  .row__date { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; }
+  .row__date small { font-size: 0.75rem; opacity: 0.8; }
+  .row__team { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--navy); }
+  .row__match { min-width: 0; }
+  .row__match .own { font-weight: 700; color: var(--navy-deep); }
+  .row__sep { color: var(--muted); margin: 0 0.3rem; }
+  .row__story { margin-left: 0.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); border-bottom: 2px solid var(--gold); }
+  .row__score { font: 700 1.55rem/1 var(--display); color: var(--res); text-align: center; font-variant-numeric: tabular-nums; }
+  .row--open .row__score { color: var(--muted); }
+  .row__ha { font: 600 0.72rem var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
+  .row--void .row__match, .row--void .row__date { opacity: 0.6; }
+  .row--cancelled .row__match { text-decoration: line-through; text-decoration-color: rgb(0 0 0 / 30%); }
+  .row__res small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--muted); }
+  .row__res { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--res); text-align: right; }
+  @media (max-width: 640px) {
+    .row, .row--noteam { grid-template-columns: 1fr auto; grid-template-areas: 'date score' 'match score' 'team res'; row-gap: 0.15rem; }
+    .row__date { grid-area: date; flex-direction: row; gap: 0.4rem; }
+    .row__team { grid-area: team; }
+    .row__match { grid-area: match; }
+    .row__score { grid-area: score; font-size: 1.8rem; }
+    .row__res { grid-area: res; }
+  }
+</style>

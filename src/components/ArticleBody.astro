@@ -1,0 +1,49 @@
+---
+/** Renders article text and places galleries at their {{gallery-id}} markers. */
+import { marked } from 'marked';
+import sanitizeHtml from 'sanitize-html';
+import Gallery from './Gallery.astro';
+
+/* Defence in depth: the bot already sanitises submitted text, but whatever ends up
+   in the repository is cleaned again here, with the same strict allowlist. */
+const clean = (html: string) =>
+  sanitizeHtml(html, {
+    allowedTags: ['p', 'br', 'b', 'strong', 'i', 'em', 'u', 'ul', 'ol', 'li', 'a', 'h2', 'h3', 'h4', 'blockquote'],
+    allowedAttributes: { a: ['href', 'target'] },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowedSchemesAppliedToAttributes: ['href'],
+    allowProtocolRelative: false,
+    transformTags: {
+      a: (tag, attribs) => ({
+        tagName: 'a',
+        attribs: { href: attribs.href ?? '', ...(attribs.target === '_blank' ? { target: '_blank' } : {}), rel: 'noopener noreferrer' },
+      }),
+    },
+  });
+
+interface Props {
+  body: string;
+  format: 'html' | 'markdown';
+  galleries: { id: string; images: { src: ImageMetadata; caption?: string }[] }[];
+  seed: number;
+  group: string;
+  dropcap?: boolean;
+}
+const { body, format, galleries, seed, group, dropcap = false } = Astro.props;
+const toHtml = (s: string) => clean(format === 'html' ? s : (marked.parse(s, { async: false, breaks: true }) as string));
+const parts = body.split(/\{\{\s*([\w-]+)\s*\}\}/);
+const segs: ({ html: string } | { gallery: (typeof galleries)[number]; n: number })[] = [];
+const placed = new Set<string>();
+parts.forEach((p, i) => {
+  if (i % 2 === 0) { if (p.trim()) segs.push({ html: toHtml(p) }); return; }
+  const g = galleries.find((x) => x.id === p);
+  if (g) { segs.push({ gallery: g, n: placed.size }); placed.add(p); }
+});
+galleries.filter((g) => !placed.has(g.id)).forEach((g) => { segs.push({ gallery: g, n: placed.size }); placed.add(g.id); });
+// Drop cap only when the article starts with a reasonably long paragraph.
+const first = segs[0] && 'html' in segs[0] ? segs[0].html.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '' : '';
+const useDropcap = dropcap && first.replace(/<[^>]+>/g, '').trim().length >= 180;
+---
+<div class:list={['prose', { 'prose--dropcap': useDropcap }]}>
+  {segs.map((s) => ('html' in s ? <Fragment set:html={s.html} /> : <Gallery images={s.gallery.images} seed={seed + s.n} group={group} />))}
+</div>

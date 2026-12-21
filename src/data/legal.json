@@ -1,0 +1,16 @@
+{
+  "board": [
+    "TODO: Name, Funktion (z. B. Vorstandssprecher/in)",
+    "TODO: Name, Funktion",
+    "TODO: Name, Funktion"
+  ],
+  "boardAddress": "jeweils Im Baumhof 20, 45549 Sprockhövel",
+  "register": "Vereinsregister VR 30377, Amtsgericht Essen",
+  "responsible": [
+    "TODO: Name",
+    "TODO: Anschrift"
+  ],
+  "dpo": "TODO: Kontaktdaten des/der Datenschutzbeauftragten des Hauptvereins (falls vorhanden) – sonst diesen Absatz entfernen",
+  "mailHost": "TODO: Name und Anschrift des E-Mail-Anbieters bzw. Server-Hosters (z. B. STRATO)",
+  "updated": "Dezember 2026"
+}

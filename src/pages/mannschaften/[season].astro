@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TeamSection from '../../components/TeamSection.astro';
+import { getCollection } from 'astro:content';
+import { seasons, current, seasonRecord, type Season } from '../../lib/results';
+
+export function getStaticPaths() {
+  return seasons.filter((s) => s !== current).map((s) => ({ params: { season: s.label }, props: { season: s } }));
+}
+const { season } = Astro.props as { season: Season };
+const stories = new Set((await getCollection('matches')).map((m) => m.data.match));
+const r = seasonRecord(season);
+const i = seasons.indexOf(season);
+const newer = seasons[i - 1];
+const older = seasons[i + 1];
+const href = (s: Season) => (s === current ? '/mannschaften/' : `/mannschaften/${s.label}/`);
+---
+<Base title={`Saison ${season.label} – Mannschaften`} active="mannschaften"
+  description={`Tabellen und Ergebnisse der TSG Sprockhövel Badminton in der Saison ${season.label}.`}>
+  <PageHero eyebrow="Archiv" title={`Saison ${season.label}`}
+    intro={`${season.teams.length} ${season.teams.length === 1 ? 'Mannschaft' : 'Mannschaften'} · ${r.win} Siege, ${r.draw} Remis, ${r.loss} Niederlagen`}>
+    <nav class="tabs reveal" style="--d:220ms" aria-label="Mannschaften">
+      {season.teams.map((t) => <a href={`#${t.key}`}>{t.name.replace('TSG Sprockhövel ', 'TSG ')}</a>)}
+    </nav>
+  </PageHero>
+
+  {season.teams.map((t, ti) => <TeamSection season={season} team={t} tint={ti % 2 === 1} stories={stories} />)}
+
+  <nav class="wrap seasons-nav" aria-label="Saisons">
+    {newer ? <a class="arrow-link" href={href(newer)}>← Saison {newer.label}</a> : <span />}
+    <a class="arrow-link" href="/mannschaften/#archiv">Alle Saisons</a>
+    {older ? <a class="arrow-link" href={href(older)}>Saison {older.label} →</a> : <span />}
+  </nav>
+</Base>
+<style>
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.6rem; }
+  .tabs a { color: rgb(255 255 255 / 85%); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: border-color 0.2s, color 0.2s; }
+  .tabs a:hover { color: #fff; border-color: var(--gold); }
+  .seasons-nav { display: flex; justify-content: space-between; gap: 1rem; padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--line); }
+</style>

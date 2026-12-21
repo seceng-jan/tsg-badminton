@@ -1,0 +1,9 @@
+---
+id: 23
+title: "Saisonbericht"
+date: 2023-11-01
+author: "Jan Philipp Thoma"
+format: html
+---
+
+<p>Erstmals seit langer Zeit kann die Badmintonabteilung der TSG wieder mit zwei Mannschaften am Ligabetrieb teilnehmen. Mit erfreulichem Zuwachs aus dem Jugend- und Hobbybereich startet die zweite Mannschaft in der Kreisklasse und konnte dort bereits erste Spielpraxis sammeln. Gleich im ersten Spiel sorgten die TSGlerinnen und TSGler auswärts für ein knappes Ergebnis und unterlagen knapp mit 4:3. Das dritte Saisonspiel konnte die zweite Mannschaft dann deutlich mit 6:2 für sich entscheiden. Besonders erfolgreich war das zweite Herrendoppel - hier ist die zweite Mannschaft der TSG bisher ungeschlagen. Zudem konnten Fabian Rottstock und Jens Maylandt bisher alle Spiele für sich entscheiden. Damit steht die zweite Mannschaft auf dem dritten Tabellenplatz - ein Ergebnis, das sich für die erste Saison durchaus sehen lassen kann.</p><p>Die erste Mannschaft der TSG war in der vergangenen Saison in die Bezirksliga aufgestiegen. Der Leistungsunterschied in dieser Liga wurde schnell deutlich. Nachdem die erste Mannschaft die letzte Saison fast ungeschlagen beenden konnte, reichte es in den ersten sechs Spielen nur zu zwei Unentschieden gegen den TuS Scharnhorst 2 und den VfL Bochum Badminton 1. Damit steht die erste Mannschaft derzeit auf dem letzten Tabellenplatz. Allerdings mit nur einem Punkt Rückstand auf den Vorletzten. Die knappen Ergebnisse der Hinrunde geben Hoffnung auf den Klassenerhalt in der Rückrunde. Alle Spiele waren hart umkämpft und wurden oft erst im dritten Satz entschieden. Vor allem die Damen der ersten Mannschaft hatten großen Anteil an den bisherigen Erfolgen. So konnte die TSG fünf von sechs Dameneinzeln (Tanja Dreher) und drei von fünf Damendoppeln (Kira Husemann, Tanja Dreher) für sich entscheiden.  Für die Rückrunde ist also noch alles offen und der Klassenerhalt noch in Reichweite.</p>

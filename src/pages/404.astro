@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Seite nicht gefunden" noindex>
+  <section class="nf">
+    <h1>Out!</h1>
+    <p>Dieser Ball ging leider ins Aus – die Seite gibt es nicht (mehr).</p>
+    <a class="arrow-link" href="/" style="color:var(--gold)">Zur Startseite <span aria-hidden="true">→</span></a>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 80vh; display: grid; place-content: center; justify-items: center; text-align: center; padding: calc(var(--nav-h) + 2rem) 1.25rem 3rem; background: var(--navy-deep); color: #fff; }
+  .nf h1 { color: #fff; font-size: clamp(4rem, 14vw, 9rem); margin: 0; }
+  .nf p { color: rgb(255 255 255 / 80%); }
+</style>

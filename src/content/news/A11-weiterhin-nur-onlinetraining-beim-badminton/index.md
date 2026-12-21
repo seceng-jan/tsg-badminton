@@ -1,0 +1,9 @@
+---
+id: 11
+title: "Weiterhin nur Onlinetraining beim Badminton"
+date: 2021-04-27
+author: "Jan Philipp Thoma"
+format: html
+---
+
+<p>Nach dem Abbruch der Saison im Herbst letzten Jahres und der kurz darauffolgenden Schließung der Sportstätten ist die Wiederaufnahme des regulären Sportbetriebes noch immer nicht absehbar und so müssen auch die Mitglieder der TSG Badmintonabteilung weiter auf das Training verzichten. Um trotzdem nicht ganz auf den Sport verzichten zu müssen, treffen sich Mitglieder der Mannschaften und der Hobbygruppe bereits seit Januar zweimal wöchentlich zum Onlinetraining. Per Videokonferenz findet so zweimal pro Woche Sport statt. Besonderer Dank gilt dabei Steffen Bötzel, der von Anfang an jeden Montag unermüdlich das High-Intensity Interval Training (HIIT) organisiert und anleitet. Damit der Badmintonschläger nicht komplett in den Taschen verstaubt und um das Ballgefühl aufrecht zu erhalten, wurden unter Anleitung von Henning Uden in den vergangenen Wochen vermehrt Übungen mit Ball und Schläger zum Aufwärmen durchgeführt. Außerdem läutet Kristina Bschorer jeden Freitag das Wochenende mit einer Yoga-Session ein. Das abwechslungsreiche Training erhält von den Mitgliedern durchweg positives Feedback, was auch an der durchgehend hohen Beteiligung deutlich wird. </p><p>Trotz reger Teilnahme am Onlinesport hoffen alle SpielerInnen, dass eine Wiederaufnahme des regulären Sportbetriebs schon bald möglich sein wird. Und wer weiß – mit immer schnellen voranschreitenden Impfungen vielleicht auch eine Saison im nächsten Herbst. Dafür zumindest plant der Vorstand bereits die Aufstellungen und Meldungen der Mannschaften. Sollte eine Saison stattfinden werden die zwei Mannschaften weitestgehend unverändert zum letzten Jahr antreten. Die erste Mannschaft wird in der Bezirksklasse und die zweite Mannschaft in der Kreisliga gemeldet. </p>

@@ -1,0 +1,8 @@
+---
+/** Renders a legal.json value; unfilled TODO placeholders are highlighted. */
+const { v } = Astro.props as { v: string };
+const todo = v.startsWith('TODO');
+if (todo) console.warn(`[legal] Platzhalter noch nicht ausgefüllt: ${v}`);
+---
+{todo ? <mark class="todo">{v}</mark> : v}
+<style>.todo { background: #fff3b0; color: #7a5b00; padding: 0 0.3em; border-radius: 4px; outline: 1px dashed #d9a400; }</style>

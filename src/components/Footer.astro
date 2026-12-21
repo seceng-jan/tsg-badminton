@@ -1,0 +1,42 @@
+---
+import site from '../data/site.json';
+import { clubUrl } from '../lib/results';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <h3>Kontakt</h3>
+      <p>
+        {site.club}<br />{site.street}<br />{site.city}<br /><br />
+        Tel.: <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a><br />
+        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+    <div>
+      <h3>Links</h3>
+      <ul>
+        {site.links.map((l) => (
+          <li><a href={l.fromResults && clubUrl ? clubUrl : l.href} target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3>Über</h3>
+      <p>Badmintonabteilung der TSG Sprockhövel. Training in der Glückaufhalle – Hobby, Jugend und Mannschaft.</p>
+      <p class="footer__small">© {site.since}–{year} TSG Sprockhövel Badminton · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; overflow: hidden; background: var(--footer); color: #9a9a9a; padding: 3.5rem 0 2.5rem; margin-top: 0; }
+  .footer__grid { position: relative; display: grid; gap: 2rem; grid-template-columns: repeat(3, 1fr); }
+  .footer h3 { color: #f5f5f5; font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer p, .footer li { font-weight: 300; font-size: 0.95rem; }
+  .footer a { color: #c9c9c9; text-decoration: none; transition: color 0.2s; }
+  .footer a:hover { color: var(--gold); }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+  .footer__small { font-size: 0.82rem !important; margin-top: 1.5rem; }
+  @media (max-width: 760px) { .footer__grid { grid-template-columns: 1fr; } }
+</style>

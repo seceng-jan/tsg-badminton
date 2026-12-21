@@ -1,0 +1,26 @@
+{
+  "name": "TSG Sprockhövel – Badminton",
+  "club": "Turn- und SportGemeinschaft 1881 Sprockhövel e.V.",
+  "street": "Im Baumhof 20",
+  "city": "45549 Sprockhövel",
+  "phone": "+49 2324 6864746",
+  "fax": "+49 2324 6864757",
+  "email": "geschaeftsstelle@tsg-sprockhoevel.de",
+  "since": 2019,
+  "links": [
+    { "label": "TSG Hauptverein", "href": "https://www.tsg-sprockhoevel.de" },
+    { "label": "Turnier.de", "href": "https://dbv.turnier.de/sport/league/club?id=925D6245-1FA1-496D-9810-1439487E5801&club=403", "fromResults": true },
+    { "label": "Badminton Rundschau", "href": "http://www.badminton-nrw.de/index.php?id=1340" },
+    { "label": "Facebook", "href": "https://www.facebook.com/TSGBadminton/" }
+  ],
+  "hall": {
+    "name": "Glückaufhalle Sprockhövel",
+    "note": "Das reguläre Training findet in der Glückaufhalle Sprockhövel statt (mittleres Hallendrittel).",
+    "street": "Dresdener Str. 11",
+    "city": "45549 Sprockhövel",
+    "phones": ["+49 2324 9701-520", "+49 2324 506608"],
+    "route": "https://goo.gl/maps/kiqiFtieHZYk5LnJ8",
+    "lat": 51.36197,
+    "lng": 7.25386
+  }
+}
