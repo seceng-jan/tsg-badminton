@@ -24,7 +24,7 @@ const clean = (html: string) =>
 interface Props {
   body: string;
   format: 'html' | 'markdown';
-  galleries: { id: string; images: { src: ImageMetadata; caption?: string }[] }[];
+  galleries: { id: string; layout?: 'diashow'; images: { src: ImageMetadata; caption?: string }[] }[];
   seed: number;
   group: string;
   dropcap?: boolean;
@@ -45,5 +45,5 @@ const first = segs[0] && 'html' in segs[0] ? segs[0].html.match(/<p[^>]*>([\s\S]
 const useDropcap = dropcap && first.replace(/<[^>]+>/g, '').trim().length >= 180;
 ---
 <div class:list={['prose', { 'prose--dropcap': useDropcap }]}>
-  {segs.map((s) => ('html' in s ? <Fragment set:html={s.html} /> : <Gallery images={s.gallery.images} seed={seed + s.n} group={group} />))}
+  {segs.map((s) => ('html' in s ? <Fragment set:html={s.html} /> : <Gallery images={s.gallery.images} seed={seed + s.n} group={group} layout={s.gallery.layout === 'diashow' ? 'carousel' : undefined} />))}
 </div>

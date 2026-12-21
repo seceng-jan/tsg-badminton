@@ -9,6 +9,7 @@ const media = (image: any) => ({
       z.object({
         id: z.string(),
         images: z.array(z.object({ src: image(), caption: z.string().optional() })),
+        layout: z.enum(['diashow']).optional(), // set by a "Diashow" line in the submission mail
       }),
     )
     .default([]),
