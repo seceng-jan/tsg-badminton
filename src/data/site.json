@@ -8,19 +8,43 @@
   "email": "geschaeftsstelle@tsg-sprockhoevel.de",
   "since": 2019,
   "links": [
-    { "label": "TSG Hauptverein", "href": "https://www.tsg-sprockhoevel.de" },
-    { "label": "Turnier.de", "href": "https://dbv.turnier.de/sport/league/club?id=925D6245-1FA1-496D-9810-1439487E5801&club=403", "fromResults": true },
-    { "label": "Badminton Rundschau", "href": "http://www.badminton-nrw.de/index.php?id=1340" },
-    { "label": "Facebook", "href": "https://www.facebook.com/TSGBadminton/" }
+    {
+      "label": "TSG Hauptverein",
+      "href": "https://www.tsg-sprockhoevel.de"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/tsg_badminton/"
+    },
+    {
+      "label": "Turnier.de",
+      "href": "https://dbv.turnier.de/sport/league/club?id=925D6245-1FA1-496D-9810-1439487E5801&club=403",
+      "fromResults": true
+    },
+    {
+      "label": "Badminton Rundschau",
+      "href": "http://www.badminton-nrw.de/index.php?id=1340"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/TSGBadminton/"
+    }
   ],
   "hall": {
     "name": "Glückaufhalle Sprockhövel",
     "note": "Das reguläre Training findet in der Glückaufhalle Sprockhövel statt (mittleres Hallendrittel).",
     "street": "Dresdener Str. 11",
     "city": "45549 Sprockhövel",
-    "phones": ["+49 2324 9701-520", "+49 2324 506608"],
+    "phones": [
+      "+49 2324 9701-520",
+      "+49 2324 506608"
+    ],
     "route": "https://www.openstreetmap.org/directions?to=51.36197%2C7.25386#map=16/51.36197/7.25386",
     "lat": 51.36197,
     "lng": 7.25386
+  },
+  "instagram": {
+    "user": "tsg_badminton",
+    "url": "https://www.instagram.com/tsg_badminton/"
   }
 }

@@ -2,9 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import TrainingWeek from '../components/TrainingWeek.astro';
+import ClosureNotice from '../components/ClosureNotice.astro';
+import { getClosures } from '../lib/closures';
 import training from '../data/training.json';
 import site from '../data/site.json';
 const h = site.hall;
+const closures = await getClosures();
 ---
 <Base title="Training" active="training" description="Trainingszeiten der TSG Badminton in der Glückaufhalle Sprockhövel – montags, donnerstags und freitags.">
   <PageHero eyebrow="Mitspielen" title="Trainingszeiten" intro={training.intro[0]} />
@@ -13,6 +16,12 @@ const h = site.hall;
       <div class="intro reveal">
         {training.intro.slice(1).map((p) => <p>{p}</p>)}
       </div>
+      {closures.length > 0 && (
+        <div class="closures" id="ausfaelle" data-closures-section>
+          <h2>Trainingsausfälle</h2>
+          <ClosureNotice closures={closures} variant="list" days={0} />
+        </div>
+      )}
       <TrainingWeek />
       <ul class="legend reveal">
         <li class="l-jugend">Jugend &amp; Schüler</li><li class="l-hobby">Hobby</li><li class="l-team">Mannschaft</li>
@@ -42,6 +51,9 @@ const h = site.hall;
   </section>
 </Base>
 <style>
+  .closures { margin-bottom: 2.5rem; scroll-margin-top: 6rem; }
+  .closures[hidden] { display: none; }
+  .closures h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
   .intro { max-width: 70ch; margin-bottom: 2rem; font-size: 1.05rem; }
   .legend { display: flex; gap: 1.4rem; list-style: none; padding: 0; margin: 1.5rem 0 0; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
   .legend li::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 0.45rem; vertical-align: -1px; background: var(--c); }

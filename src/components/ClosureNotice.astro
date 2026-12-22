@@ -1,0 +1,64 @@
+---
+/**
+ * Training closures. `days` = show a closure from that many days before it starts
+ * (0 = always until it is over). Visibility is re-checked in the browser (ui.ts),
+ * so the notice appears and disappears on time even between site builds.
+ */
+import { type Closure, NOTICE_DAYS, addDays, berlinToday, rangeText, affectedDays } from '../lib/closures';
+interface Props { closures: Closure[]; variant?: 'hero' | 'inline' | 'list'; days?: number }
+const { closures, variant = 'inline', days = NOTICE_DAYS } = Astro.props;
+const today = berlinToday();
+const visible = (c: Closure) => today <= c.to && (!days || today >= addDays(c.from, -days));
+const anyVisible = closures.some(visible);
+---
+{closures.length > 0 && (
+  variant === 'list' ? (
+    <div class="clist" data-closures="0" hidden={!anyVisible}>
+      <ul>
+        {closures.map((c) => {
+          const hit = affectedDays(c);
+          return (
+            <li data-closure data-from={c.from} data-to={c.to} hidden={!visible(c)}>
+              <p class="clist__when">Kein Training {rangeText(c)}</p>
+              {c.reason && <p class="clist__why">Grund: {c.reason}</p>}
+              <p class="clist__meta">
+                {hit.length ? <>Es fallen aus: {hit.join(' · ')}</> : 'An diesen Tagen ist laut Plan ohnehin kein Training.'}
+                <span class="clist__id">{c.id}</span>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ) : (
+    <div class:list={['cnote', `cnote--${variant}`]} data-closures={days} hidden={!anyVisible} role="status">
+      {closures.map((c) => (
+        <a href="/training/#ausfaelle" class="cnote__item" data-closure data-from={c.from} data-to={c.to} hidden={!visible(c)}>
+          <strong>Kein Training {rangeText(c)}</strong>
+          {c.reason && <span>Grund: {c.reason}</span>}
+        </a>
+      ))}
+    </div>
+  )
+)}
+
+<style>
+  [hidden] { display: none !important; }
+  .cnote { display: grid; gap: 0.5rem; }
+  .cnote__item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; padding: 0.85rem 1.15rem; border-radius: var(--radius);
+    background: var(--gold); color: var(--navy-deep); text-decoration: none; box-shadow: 0 6px 24px rgb(0 0 0 / 18%); transition: transform 0.2s; }
+  .cnote__item:hover { color: var(--navy-deep); transform: translateY(-1px); }
+  .cnote__item strong { font: 700 1.15rem/1.25 var(--display); letter-spacing: 0.01em; }
+  .cnote__item span { font-weight: 600; font-size: 0.95rem; }
+  .cnote--hero { max-width: 44rem; margin-bottom: 1.6rem; animation: rise 0.8s var(--ease) both; }
+  .cnote--inline { margin-bottom: 1.5rem; }
+  .cnote--inline .cnote__item { box-shadow: none; }
+
+  .clist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .clist li { border-left: 4px solid var(--gold); background: var(--tint); padding: 1rem 1.3rem; border-radius: 0 var(--radius) var(--radius) 0; }
+  .clist p { margin: 0; }
+  .clist__when { font: 700 1.2rem/1.3 var(--display); color: var(--navy-deep); }
+  .clist__why { margin-top: 0.15rem !important; font-weight: 600; color: var(--ink); }
+  .clist__meta { margin-top: 0.45rem !important; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .clist__id { font-size: 0.75rem; letter-spacing: 0.06em; }
+</style>

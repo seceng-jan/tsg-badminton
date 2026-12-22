@@ -44,4 +44,16 @@ const matches = defineCollection({
     }),
 });
 
-export const collections = { news, matches };
+/** One file per training closure: src/content/closures/C<n>.json (written by the mail bot). */
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const closures = defineCollection({
+  loader: glob({ pattern: 'C*.json', base: './src/content/closures' }),
+  schema: z.object({
+    id: z.string().regex(/^C\d+$/),
+    from: isoDate,
+    to: isoDate,
+    reason: z.string().max(200).optional(),
+  }),
+});
+
+export const collections = { news, matches, closures };

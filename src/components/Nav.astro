@@ -8,10 +8,6 @@ const main = [
   { href: '/training/', label: 'Training', key: 'training' },
   { href: '/mannschaften/', label: 'Mannschaften', key: 'mannschaften' },
 ];
-const legal = [
-  { href: '/datenschutz/', label: 'Datenschutz', key: 'datenschutz' },
-  { href: '/impressum/', label: 'Impressum', key: 'impressum' },
-];
 ---
 <header class="nav" data-nav transition:persist>
   <div class="nav__inner">
@@ -23,9 +19,6 @@ const legal = [
       <ul>
         {main.map((l) => <li><a href={l.href} data-key={l.key} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
-      <ul class="nav__legal">
-        {legal.map((l) => <li><a href={l.href} data-key={l.key} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>)}
-      </ul>
     </nav>
     <button class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
       <span class="sr-only">Menü</span><i></i><i></i><i></i>
@@ -33,7 +26,7 @@ const legal = [
   </div>
   <div class="nav__mobile" id="mobile-menu" data-menu>
     <ul>
-      {[...main, ...legal].map((l, i) => <li style={`--i:${i}`}><a href={l.href} data-key={l.key} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+      {main.map((l, i) => <li style={`--i:${i}`}><a href={l.href} data-key={l.key} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
   </div>
 </header>
@@ -74,7 +67,6 @@ const legal = [
   }
   .nav__links a:hover, .nav__links a[aria-current='page'] { color: var(--navy-deep); }
   .nav__links a:hover::after, .nav__links a[aria-current='page']::after { transform: scaleX(1); }
-  .nav__legal a { font-weight: 600; }
   .nav__toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
   .nav__toggle i { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--navy); transition: transform 0.4s var(--ease), opacity 0.3s; }
   .nav__toggle i:nth-child(2) { top: 15px; } .nav__toggle i:nth-child(3) { top: 21px; } .nav__toggle i:nth-child(4) { top: 27px; }

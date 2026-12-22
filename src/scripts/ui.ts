@@ -218,6 +218,26 @@ document.addEventListener('touchend', (e) => {
 });
 window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
 
+/* ------------------------------------------------------------------ training closures */
+function closures() {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+  const minus = (iso: string, n: number) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d) - n * 864e5).toISOString().slice(0, 10);
+  };
+  $$('[data-closures]').forEach((box) => {
+    const days = Number(box.dataset.closures || 0);
+    let shown = 0;
+    $$('[data-closure]', box).forEach((el) => {
+      const on = today <= el.dataset.to! && (!days || today >= minus(el.dataset.from!, days));
+      el.hidden = !on;
+      if (on) shown++;
+    });
+    box.hidden = !shown;
+    box.closest<HTMLElement>('[data-closures-section]')?.toggleAttribute('hidden', !shown);
+  });
+}
+
 document.addEventListener('astro:page-load', () => {
   navActive();
   reveal();
@@ -226,4 +246,5 @@ document.addEventListener('astro:page-load', () => {
   parallax();
   carousels();
   maps();
+  closures();
 });
