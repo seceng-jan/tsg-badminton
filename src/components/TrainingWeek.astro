@@ -4,7 +4,7 @@ const tagLabel: Record<string, string> = { jugend: 'Jugend', hobby: 'Hobby', tea
 ---
 <div class="week">
   {training.days.map((d, i) => (
-    <div class="day reveal" style={`--d:${i * 100}ms`}>
+    <div class="day reveal" style={`--d:${i * 50}ms`}>
       <h3>{d.day}</h3>
       <ul>
         {d.slots.map((s) => (

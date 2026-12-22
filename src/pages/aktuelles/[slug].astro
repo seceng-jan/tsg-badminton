@@ -55,7 +55,7 @@ const coverFull = d.cover ? (await getImage({ src: d.cover, width: Math.min(2000
       <h2 class="reveal">Weitere Beiträge</h2>
       <div class="more__grid">
         {newer && <NewsCard article={newer} />}
-        {older && <NewsCard article={older} delay={90} />}
+        {older && <NewsCard article={older} delay={50} />}
       </div>
       <p><a class="arrow-link" href="/aktuelles/">Alle Meldungen <span aria-hidden="true">→</span></a></p>
     </div>

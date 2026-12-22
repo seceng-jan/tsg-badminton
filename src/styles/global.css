@@ -115,9 +115,12 @@ p { margin: 0 0 1em; }
 
 /* Reveal on scroll */
 /* Fade-in on scroll: only opacity + transform (GPU), layer prepared in advance and released afterwards */
-.reveal { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
+.reveal { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
 .reveal.is-in { opacity: 1; transform: none; }
 .reveal.is-done { will-change: auto; }
+.reveal.is-instant { transition: none; }
+/* short crossfade between pages (the default felt sluggish) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 150ms; }
 
 /* Result colours */
 .res-win { --res: var(--win); --res-bg: var(--win-bg); }

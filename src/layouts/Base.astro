@@ -43,6 +43,17 @@ const staging = Astro.site?.hostname !== 'tsg-badminton.de';
     </main>
     <Footer />
     <Lightbox />
+    <script is:inline data-astro-rerun>
+      /* Show what is already on screen right away – only content scrolled into view later fades in.
+         Runs before the first paint (and again after every page change). */
+      (function () {
+        var h = window.innerHeight;
+        document.querySelectorAll('.reveal:not(.is-in)').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < h && r.bottom > 0) el.classList.add('is-in', 'is-done', 'is-instant');
+        });
+      })();
+    </script>
     <script src="../scripts/ui.ts"></script>
   </body>
 </html>
