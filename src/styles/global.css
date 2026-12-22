@@ -114,8 +114,10 @@ p { margin: 0 0 1em; }
 .item-id { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
 
 /* Reveal on scroll */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: var(--d, 0ms); }
+/* Fade-in on scroll: only opacity + transform (GPU), layer prepared in advance and released afterwards */
+.reveal { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
 .reveal.is-in { opacity: 1; transform: none; }
+.reveal.is-done { will-change: auto; }
 
 /* Result colours */
 .res-win { --res: var(--win); --res-bg: var(--win-bg); }

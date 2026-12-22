@@ -9,7 +9,7 @@ __pycache__/
 server/config.toml
 
 # local only – the public repository contains just what GitHub Pages needs
-README.md
-server/
-docs/
-scripts/
+/README.md
+/server/
+/docs/
+/scripts/

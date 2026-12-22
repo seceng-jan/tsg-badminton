@@ -30,8 +30,15 @@ function reveal() {
   const els = $$('.reveal:not(.is-in)');
   if (reduced() || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
   revealObs = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); revealObs!.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const el = e.target as HTMLElement;
+      el.classList.add('is-in');
+      revealObs!.unobserve(el);
+      // drop the GPU layer once the fade is done
+      el.addEventListener('transitionend', () => el.classList.add('is-done'), { once: true });
+    }
+  }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
   els.forEach((e) => revealObs!.observe(e));
 }
 
@@ -109,12 +116,15 @@ function parallax() {
   parallaxEls = reduced() ? [] : $$('[data-parallax]');
   onScroll();
 }
+let scrollTicking = false;
 function onScroll() {
+  scrollTicking = false;
   navState();
   const y = window.scrollY;
+  if (y > window.innerHeight * 1.2) return; // hero is out of view: nothing to move
   for (const el of parallaxEls) {
     const k = Number(el.dataset.parallax || 0.3);
-    el.style.transform = `translate3d(0, ${y * k}px, 0)`;
+    el.style.transform = `translate3d(0, ${Math.round(y * k)}px, 0)`;
   }
 }
 
@@ -216,7 +226,10 @@ document.addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 50) lbShow((lb?.i ?? 0) + (dx < 0 ? 1 : -1));
   touchX = 0;
 });
-window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+// at most one update per frame, however many scroll events arrive
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); }
+}, { passive: true });
 
 /* ------------------------------------------------------------------ training closures */
 function closures() {
