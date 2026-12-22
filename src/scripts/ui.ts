@@ -43,23 +43,43 @@ function reveal() {
 }
 
 /* ------------------------------------------------------------------ count-up */
+// Evenly paced (every step takes the same time, no long pause before the last one),
+// one shared animation loop for all counters, digits of fixed width (CSS).
+const counting = new Map<HTMLElement, { to: number; t0: number; dur: number; shown: number }>();
+let countLoop = 0;
+function countTick(t: number) {
+  for (const [el, c] of counting) {
+    const p = Math.min(1, (t - c.t0) / c.dur);
+    const v = Math.min(c.to, Math.floor(c.to * (p * (2 - p)) + 0.5 * p)); // gentle ease-out, ends exactly on c.to
+    if (v !== c.shown) { el.textContent = String(v); c.shown = v; }
+    if (p >= 1) { el.textContent = String(c.to); counting.delete(el); }
+  }
+  countLoop = counting.size ? requestAnimationFrame(countTick) : 0;
+}
+let countObs: IntersectionObserver | undefined;
 function countUp() {
+  countObs?.disconnect();
+  counting.clear();
   const els = $$('[data-count]');
-  const run = (el: HTMLElement) => {
+  if (reduced() || !('IntersectionObserver' in window)) return; // numbers are already in the HTML
+  const start = (el: HTMLElement) => {
     const to = Number(el.dataset.count);
-    if (reduced() || !Number.isFinite(to)) { el.textContent = String(to); return; }
-    const t0 = performance.now(), dur = 900 + to * 40;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
-      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    if (!Number.isFinite(to) || to <= 0) { el.textContent = el.dataset.count ?? ''; return; }
+    counting.set(el, { to, t0: performance.now(), dur: Math.min(900, Math.max(300, to * 70)), shown: 0 });
+    if (!countLoop) countLoop = requestAnimationFrame(countTick);
   };
-  const obs = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { run(e.target as HTMLElement); obs.unobserve(e.target); }
-  });
-  els.forEach((e) => obs.observe(e));
+  countObs = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { start(e.target as HTMLElement); countObs!.unobserve(e.target); }
+  }, { threshold: 0 }); // start as soon as any part is visible, so no "0" peeks in at the edge
+  const h = window.innerHeight;
+  for (const el of els) {
+    const to = Number(el.dataset.count);
+    if (!Number.isFinite(to) || to <= 0) continue;
+    const r = el.getBoundingClientRect();
+    if (r.top < h && r.bottom > 0) { start(el); continue; } // on screen now: count right away
+    el.textContent = '0'; // start from 0 – no visible jump back from the final number
+    countObs.observe(el);
+  }
 }
 
 /* ------------------------------------------------------------------ upcoming / countdown */
