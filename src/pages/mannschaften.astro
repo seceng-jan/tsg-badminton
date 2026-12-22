@@ -33,7 +33,6 @@ const past = seasons.filter((s) => s !== current);
             <p class="eyebrow reveal">Archiv · {past.length} Saisons</p>
             <h2 class="reveal">Frühere Saisons</h2>
           </div>
-          <p class="legend reveal"><span class="w">Siege</span><span class="d">Remis</span><span class="l">Niederlagen</span></p>
         </div>
         <SeasonArchive seasons={past} />
       </div>
@@ -46,10 +45,5 @@ const past = seasons.filter((s) => s !== current);
   .tabs a { color: rgb(255 255 255 / 85%); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: border-color 0.2s, color 0.2s; }
   .tabs a:hover { color: #fff; border-color: var(--gold); }
   #archiv { scroll-margin-top: 56px; }
-  .legend { margin: 0; display: flex; gap: 0.9rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-  .legend span::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.35rem; vertical-align: -1px; }
-  .legend .w { color: var(--win); } .legend .w::before { background: var(--win); }
-  .legend .d { color: var(--draw); } .legend .d::before { background: var(--draw); }
-  .legend .l { color: var(--loss); } .legend .l::before { background: var(--loss); }
   .src-all { padding: 0 0 3rem; font-size: 0.9rem; }
 </style>

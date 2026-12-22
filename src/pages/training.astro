@@ -16,16 +16,17 @@ const closures = await getClosures();
       <div class="intro reveal">
         {training.intro.slice(1).map((p) => <p>{p}</p>)}
       </div>
+      <ClosureNotice closures={closures} variant="inline" />
+      <TrainingWeek />
+      <ul class="legend reveal">
+        <li class="l-jugend">Jugend &amp; Schüler</li><li class="l-hobby">Hobby</li><li class="l-team">Mannschaft</li>
+      </ul>
       {closures.length > 0 && (
         <div class="closures" id="ausfaelle" data-closures-section>
           <h2>Trainingsausfälle</h2>
           <ClosureNotice closures={closures} variant="list" days={0} />
         </div>
       )}
-      <TrainingWeek />
-      <ul class="legend reveal">
-        <li class="l-jugend">Jugend &amp; Schüler</li><li class="l-hobby">Hobby</li><li class="l-team">Mannschaft</li>
-      </ul>
     </div>
   </section>
   <section class="section section--tint">
@@ -51,7 +52,7 @@ const closures = await getClosures();
   </section>
 </Base>
 <style>
-  .closures { margin-bottom: 2.5rem; scroll-margin-top: 6rem; }
+  .closures { margin-top: 2.8rem; scroll-margin-top: 6rem; }
   .closures[hidden] { display: none; }
   .closures h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
   .intro { max-width: 70ch; margin-bottom: 2rem; font-size: 1.05rem; }

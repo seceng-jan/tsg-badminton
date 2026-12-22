@@ -65,6 +65,13 @@ export const seasonRecord = (s: Season) => {
   return r;
 };
 
+/** Wins/draws/losses of one team in a season. */
+export const teamRecord = (s: Season, key: string) => {
+  const r = { win: 0, draw: 0, loss: 0 };
+  for (const m of s.matches) if (m.team === key && m.result) r[m.result]++;
+  return r;
+};
+
 /** Individual games of a team match (from src/data/games/<season>.json, written by the bot).
  *  Deliberately without player names – those are only on turnier.de. */
 export type Game = { d: string; sets: [number, number][]; w: 'h' | 'a' | null; note?: string };

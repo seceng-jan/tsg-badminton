@@ -18,6 +18,8 @@ const own = t.standings.find((r) => r.own);
       {own && (
         <p class="place reveal">
           <strong data-count={own.pos}>{own.pos}</strong><span>. Platz · {own.points} Punkte</span>
+          {season.final && own.pos === 1 && <span class="champ">Meister</span>}
+          {season.final && own.zone === 'down' && <span class="down">Abstieg</span>}
         </p>
       )}
     </div>
@@ -36,6 +38,9 @@ const own = t.standings.find((r) => r.own);
   section[id] { scroll-margin-top: 56px; }
   .place { display: flex; align-items: baseline; gap: 0.3rem; margin: 0; color: var(--muted); font-size: 0.9rem; }
   .place strong { font: 700 2.6rem/1 var(--display); color: var(--navy); }
+  .place .champ, .place .down { align-self: center; margin-left: 0.6rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 999px; }
+  .place .champ { background: var(--gold); color: var(--navy-deep); }
+  .place .down { color: var(--loss); border: 1px solid color-mix(in srgb, var(--loss) 45%, transparent); }
   .team { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
   .team__matches { border-top: 2px solid var(--navy-deep); max-height: 640px; overflow-y: auto; scrollbar-width: thin; }
   .src { font-size: 0.85rem; margin-top: 0.8rem; }
