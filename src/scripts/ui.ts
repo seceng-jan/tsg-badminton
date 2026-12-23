@@ -115,6 +115,8 @@ function timeline() {
     if (meta) meta.textContent = first.dataset.meta ?? '';
     const link = cd.querySelector<HTMLAnchorElement>('[data-countdown-link]');
     if (link && first.dataset.href) link.href = first.dataset.href;
+    const route = cd.querySelector<HTMLAnchorElement>('[data-countdown-route]');
+    if (route) { route.hidden = !first.dataset.route; if (first.dataset.route) routeLink(route, first.dataset.route); }
     // the featured match is not repeated in the "Danach" list
     first.hidden = true;
     const after = first.closest<HTMLElement>('[data-upcoming-list]')?.parentElement;
@@ -271,6 +273,23 @@ function closures() {
   });
 }
 
+/* ------------------------------------------------------------------ route links */
+/** Opens the device's own maps app: Apple Maps on iPhone/iPad/Mac, the default maps app on Android. */
+function routeLink(a: HTMLAnchorElement, q: string) {
+  const ua = navigator.userAgent;
+  const enc = encodeURIComponent(q);
+  if (/iPhone|iPad|iPod|Macintosh/.test(ua)) a.href = `https://maps.apple.com/?daddr=${enc}&dirflg=d`;
+  else if (/Android/.test(ua)) { a.href = `geo:0,0?q=${enc}`; a.removeAttribute('target'); }
+  else a.href = `https://www.google.com/maps/dir/?api=1&destination=${enc}`;
+}
+function routes() {
+  const now = Date.now();
+  $$<HTMLAnchorElement>('a[data-route]').forEach((a) => {
+    if (a.dataset.routeUntil && new Date(a.dataset.routeUntil).getTime() < now) { a.hidden = true; return; }
+    routeLink(a, a.dataset.route!);
+  });
+}
+
 document.addEventListener('astro:page-load', () => {
   navActive();
   reveal();
@@ -280,4 +299,5 @@ document.addEventListener('astro:page-load', () => {
   carousels();
   maps();
   closures();
+  routes();
 });

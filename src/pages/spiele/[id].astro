@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
 import GameTable from '../../components/GameTable.astro';
+import RouteLink from '../../components/RouteLink.astro';
 import { getCollection } from 'astro:content';
 import { allMatches, current, gamesFor, matchDate, ownScore, teamLabel } from '../../lib/results';
 import { fmtDate } from '../../lib/news';
@@ -36,6 +37,7 @@ const games = gamesFor(m.id);
       {m.venue && <span>{m.venue}</span>}
       <a href={m.url} target="_blank" rel="noopener noreferrer">Spielbericht auf turnier.de ↗</a>
     </p>
+    {!m.score && m.status !== 'cancelled' && <p class="route-cta"><RouteLink venue={m.venue} date={m.date} class="btn btn--gold" /></p>}
   </PageHero>
   <section class="section">
     <div class="narrow">
@@ -77,5 +79,8 @@ const games = gamesFor(m.id);
   .res-win { --res: #5fd3a0; } .res-loss { --res: #ff8a98; } .res-draw { --res: #c9d0dc; }
   .facts { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin-top: 2.6rem !important; font-size: 0.92rem; }
   .facts a { color: var(--gold); }
+  .route-cta { margin-top: 1.4rem !important; }
+  .route-cta :global(.btn--gold) { background: var(--gold); color: var(--navy-deep); }
+  .route-cta :global(.btn--gold:hover) { background: #fff; color: var(--navy-deep); }
   @media (max-width: 640px) { .board { grid-template-columns: 1fr 1fr; } .score { grid-column: 1 / -1; grid-row: 1; justify-content: center; margin-bottom: 1.5rem; } }
 </style>

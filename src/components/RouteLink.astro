@@ -1,0 +1,15 @@
+---
+/** "Route" button for a match on the day itself or later. Opens the device's maps app where possible. */
+import { routeQuery, routeHref, routeUntil } from '../lib/route';
+interface Props { venue?: string; date?: string; class?: string; label?: string }
+const { venue, date, class: cls = 'btn', label = 'Route zur Halle' } = Astro.props;
+const q = routeQuery(venue);
+const until = date ? routeUntil(date) : undefined;
+const show = q && until && until.getTime() > Date.now() - 864e5; // build-time; the page re-checks on load
+---
+{show && (
+  <a class:list={[cls, 'route']} href={routeHref(q!)} data-route={q} data-route-until={until!.toISOString()} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${q}`}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+    {label}
+  </a>
+)}
