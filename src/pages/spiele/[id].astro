@@ -39,12 +39,6 @@ const games = gamesFor(m.id);
   </PageHero>
   <section class="section">
     <div class="narrow">
-      {games.length > 0 && (
-        <div class="reveal">
-          <h2 class="games-title">Die Spiele</h2>
-          <GameTable games={games} match={m} />
-        </div>
-      )}
       {story ? (
         <article>
           {story.data.title && <h2 class="reveal">{story.data.title}</h2>}
@@ -55,12 +49,19 @@ const games = gamesFor(m.id);
       ) : (
         !games.length && <p class="muted reveal">Zu diesem Spiel gibt es noch keine Details.</p>
       )}
+      {games.length > 0 && (
+        <div class:list={['reveal', { 'games--after': story }]}>
+          <h2 class="games-title">Die Spiele</h2>
+          <GameTable games={games} match={m} />
+        </div>
+      )}
       <p class="item-id">Spiel {m.id}</p>
       <p style="margin-top:2rem"><a class="arrow-link" href={m.season === current?.label ? `/mannschaften/#${m.team}` : `/mannschaften/${m.season}/#${m.team}`}>← Zur Mannschaft</a></p>
     </div>
   </section>
 </Base>
 <style>
+  .games--after { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line, rgb(0 0 0 / 10%)); }
   .games-title { font-size: 1.5rem; margin-bottom: 0.8rem; }
   .board { --res: var(--gold); display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; margin-top: 0.5rem; }
   .side { display: grid; gap: 0.2rem; }
