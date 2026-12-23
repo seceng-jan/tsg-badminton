@@ -23,8 +23,9 @@ export async function getArticles(): Promise<Article[]> {
 /** First picture of an article (cover, else first gallery image). */
 export function leadImage(a: { data: Article['data'] }) {
   if (a.data.cover) return { src: a.data.cover, caption: '' };
-  for (const g of a.data.galleries) if (g.images.length) return g.images[0];
-  return undefined;
+  const all = a.data.galleries.flatMap((g) => g.images);
+  // a wide photo suits the header and the cards; fall back to the first one
+  return all.find((i) => i.src.width >= i.src.height) ?? all[0];
 }
 
 export const photoCount = (a: Article) =>
