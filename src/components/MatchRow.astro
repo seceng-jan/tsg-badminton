@@ -2,7 +2,6 @@
 /** One match as a table-like row. Played matches are tinted by result. */
 import { type Match, teamLabel, matchDate } from '../lib/results';
 import { fmtDate } from '../lib/news';
-import RouteLink from './RouteLink.astro';
 interface Props { match: Match; teamName?: string; showTeam?: boolean; hasStory?: boolean; past?: boolean }
 const { match: m, teamName = '', showTeam = true, hasStory = false, past = false } = Astro.props;
 const when = matchDate(m.date);
@@ -14,7 +13,6 @@ const cancelled = m.status === 'cancelled';
 const noResult = !m.score && (cancelled || past);
 const note = cancelled ? 'annulliert' : noResult ? 'kein Ergebnis' : m.walkover ? 'kampflos' : '';
 ---
-<div class:list={['rowwrap', { 'rowwrap--route': !m.score && !cancelled && !past }]}>
 <a href={`/spiele/${m.id.toLowerCase()}/`} class:list={['row', m.result && `res-${m.result}`, { 'row--open': !m.result, 'row--void': noResult, 'row--cancelled': cancelled, 'row--noteam': !showTeam }]}
    data-when={noResult ? undefined : when.toISOString()} data-label={`${teamLabel(m.home)} – ${teamLabel(m.away)}`}>
   <time class="row__date" datetime={when.toISOString()}>
@@ -31,14 +29,8 @@ const note = cancelled ? 'annulliert' : noResult ? 'kein Ergebnis' : m.walkover 
   <span class="row__score">{m.score ? <><span data-count={h}>{h}</span>:<span data-count={a}>{a}</span></> : noResult ? '–' : <span class="row__ha">{m.homeOwn ? 'Heim' : 'Auswärts'}</span>}</span>
   <span class="row__res">{m.result ? resText[m.result] : ''}{note && <small>{note}</small>}</span>
 </a>
-{!m.score && !cancelled && !past && <RouteLink venue={m.venue} date={m.date} class="row__route" label="Route" />}
-</div>
 
 <style>
-  .rowwrap { position: relative; }
-  .rowwrap > :global(.row__route) { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; color: var(--navy); font-size: 0.75rem; font-weight: 700; text-decoration: none; transition: background 0.2s, border-color 0.2s; }
-  .rowwrap > :global(.row__route:hover) { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .rowwrap > :global(.row__route[hidden]) { display: none; }
   .row {
     --res: var(--line-strong); --res-bg: transparent;
     display: grid; grid-template-columns: 6.2rem 4.2rem 1fr 4.2rem 6.5rem; align-items: center; gap: 0.9rem;
@@ -70,9 +62,6 @@ const note = cancelled ? 'annulliert' : noResult ? 'kein Ergebnis' : m.walkover 
   .row__res small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--muted); }
   .row__res { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--res); text-align: right; }
   @media (max-width: 640px) {
-    .rowwrap > :global(.row__route) { top: auto; bottom: 0.55rem; translate: none; }
-    .rowwrap--route .row { min-height: 5.6rem; }
-    .rowwrap--route .row__score { align-self: start; padding-top: 0.2rem; min-width: 5.4rem; text-align: right; }
     .row, .row--noteam { grid-template-columns: 1fr auto; grid-template-areas: 'date score' 'match score' 'team res'; row-gap: 0.15rem; }
     .row__date { grid-area: date; flex-direction: row; gap: 0.4rem; }
     .row__team { grid-area: team; }

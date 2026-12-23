@@ -115,8 +115,6 @@ function timeline() {
     if (meta) meta.textContent = first.dataset.meta ?? '';
     const link = cd.querySelector<HTMLAnchorElement>('[data-countdown-link]');
     if (link && first.dataset.href) link.href = first.dataset.href;
-    const route = cd.querySelector<HTMLAnchorElement>('[data-countdown-route]');
-    if (route) { route.hidden = !first.dataset.route; if (first.dataset.route) routeLink(route, first.dataset.route); }
     // the featured match is not repeated in the "Danach" list
     first.hidden = true;
     const after = first.closest<HTMLElement>('[data-upcoming-list]')?.parentElement;

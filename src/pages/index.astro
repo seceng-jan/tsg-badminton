@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
 import MatchRow from '../components/MatchRow.astro';
-import { routeQuery } from '../lib/route';
 import TrainingWeek from '../components/TrainingWeek.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
 import { getClosures } from '../lib/closures';
@@ -70,7 +69,6 @@ const fmtShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-di
               <p class="next__eyebrow">Nächstes Spiel</p>
               <a class="next__label" data-countdown-link href="/mannschaften/"><span data-countdown-label></span></a>
               <p class="next__meta" data-countdown-meta></p>
-              <a class="next__route" data-countdown-route hidden href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Route zur Halle</a>
             </div>
             <p class="cd" aria-label="Countdown bis zum nächsten Spiel">
               <span><strong data-cd>--</strong>Tage</span>
@@ -86,7 +84,7 @@ const fmtShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-di
                 const d = matchDate(m.date);
                 const meta = [fmtLong.format(d) + (m.date.includes('T') ? `, ${fmtTime.format(d)} Uhr` : ''), m.homeOwn ? 'Heimspiel' : 'Auswärts', m.venue.split(',').slice(1, 2).join('').trim()].filter(Boolean).join(' · ');
                 return (
-                  <li data-when={d.toISOString()} data-label={`${teamLabel(m.home)} – ${teamLabel(m.away)}`} data-meta={meta} data-href={`/spiele/${m.id.toLowerCase()}/`} data-route={routeQuery(m.venue) ?? undefined}>
+                  <li data-when={d.toISOString()} data-label={`${teamLabel(m.home)} – ${teamLabel(m.away)}`} data-meta={meta} data-href={`/spiele/${m.id.toLowerCase()}/`}>
                     <a href={`/spiele/${m.id.toLowerCase()}/`}><time>{fmtShort.format(d)}</time> {teamLabel(m.home)} – {teamLabel(m.away)}</a>
                   </li>
                 );
@@ -181,9 +179,6 @@ const fmtShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-di
   .next__eyebrow { margin: 0 0 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
   .next__label { display: block; font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.1 var(--display); color: #fff; text-decoration: none; }
   .next__label:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
-  .next__route { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.9rem; padding: 0.45rem 0.9rem; border-radius: var(--radius); background: var(--gold); color: var(--navy-deep); font-weight: 700; font-size: 0.85rem; text-decoration: none; transition: background 0.2s; }
-  .next__route:hover { background: #fff; color: var(--navy-deep); }
-  .next__route[hidden] { display: none; }
   .next__meta { margin: 0.55rem 0 0; color: rgb(255 255 255 / 70%); font-size: 0.95rem; }
   .cd { display: flex; gap: clamp(1rem, 2.5vw, 2rem); margin: 0; }
   .cd span { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 60%); }
