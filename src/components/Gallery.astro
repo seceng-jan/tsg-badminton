@@ -55,32 +55,30 @@ const widths = layout === 'hero' ? [480, 800, 1200, 1600] : [360, 560, 800, 1100
 <style>
   .gallery { margin: 2.2rem 0; display: grid; gap: 0.5rem; }
   .gallery figure { margin: 0; }
-  .gallery button { all: unset; display: block; position: relative; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; width: 100%; height: 100%; }
+  .gallery button { all: unset; display: block; position: relative; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; width: 100%; }
   .gallery button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+  /* every photo keeps its own shape: nothing is ever cut off */
+  .gallery img { width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; transition: opacity 0.3s; }
   .gallery button:hover img { opacity: 0.88; }
   .gallery figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.45rem; line-height: 1.4; }
 
   /* single: full bleed */
   .gallery--hero { margin-inline: calc(50% - min(50vw, 600px) + 0.5rem); }
-  .gallery--hero img { max-height: 78vh; }
+  .gallery--hero .gallery__item { max-width: calc(78vh * var(--ar)); margin-inline: auto; }
   /* single: inset with caption line */
   .gallery--inset { max-width: 560px; margin-inline: auto; }
   .gallery--inset figcaption { border-left: 2px solid var(--gold); padding-left: 0.6rem; }
   /* two with at least one portrait: offset pair, each in its own shape */
   .gallery--pair { grid-template-columns: 1fr 1fr; align-items: start; }
   .gallery--pair .gallery__item:nth-child(2) { margin-top: 3rem; }
-  .gallery--pair img { height: auto; aspect-ratio: var(--ar); }
   /* justified rows: every photo keeps its aspect ratio, the rows share one height */
   .gallery--rows { --row: 210px; display: flex; flex-wrap: wrap; }
   .gallery--rows.gallery--tall { --row: 260px; }
   /* a short last row may grow, but not without limit */
   .gallery--rows .gallery__item { flex: var(--ar) 1 calc(var(--ar) * var(--row)); min-width: 0; max-width: calc(var(--ar) * var(--row) * 1.9); }
-  .gallery--rows img { height: auto; aspect-ratio: var(--ar); }
   /* masonry: columns, natural heights */
   .gallery--masonry { display: block; columns: 3 200px; column-gap: 0.5rem; }
   .gallery--masonry .gallery__item { break-inside: avoid; margin-bottom: 0.5rem; }
-  .gallery--masonry img { height: auto; aspect-ratio: var(--ar); }
 
   @media (max-width: 640px) {
     .gallery--pair .gallery__item:nth-child(2) { margin-top: 1.5rem; }
