@@ -6,7 +6,9 @@ import NewsCard from '../components/NewsCard.astro';
 import MatchRow from '../components/MatchRow.astro';
 import TrainingWeek from '../components/TrainingWeek.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
+import HolidayPlan from '../components/HolidayPlan.astro';
 import { getClosures } from '../lib/closures';
+import { getPlans } from '../lib/schedules';
 import hero from '../assets/main.jpg';
 import logo from '../assets/tsg.png';
 import { getArticles } from '../lib/news';
@@ -14,6 +16,7 @@ import { current, seasons, matchDate, teamLabel } from '../lib/results';
 import training from '../data/training.json';
 import site from '../data/site.json';
 const closures = await getClosures();
+const plans = await getPlans();
 const stories = new Set((await getCollection('matches')).map((m) => m.data.match));
 
 const articles = (await getArticles()).slice(0, 4);
@@ -146,7 +149,9 @@ const fmtShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-di
       </div>
       <p class="reveal training-intro">{training.intro[0]} {training.intro[1]}</p>
       <ClosureNotice closures={closures} variant="inline" />
+      <HolidayPlan plans={plans} variant="hint" href="#ferien" />
       <TrainingWeek />
+      <HolidayPlan plans={plans} />
     </div>
   </section>
 </Base>

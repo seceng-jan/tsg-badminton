@@ -56,4 +56,18 @@ const closures = defineCollection({
   }),
 });
 
-export const collections = { news, matches, closures };
+/** One file per changed training plan (e.g. summer holidays): src/content/schedules/T<n>.json (written by the mail bot). */
+const slot = z.object({ time: z.string(), group: z.string(), place: z.string(), tag: z.enum(['jugend', 'hobby', 'team']) });
+const schedules = defineCollection({
+  loader: glob({ pattern: 'T*.json', base: './src/content/schedules' }),
+  schema: z.object({
+    id: z.string().regex(/^T\d+$/),
+    title: z.string().max(80),
+    from: isoDate,
+    to: isoDate,
+    note: z.string().max(300).optional(),
+    days: z.array(z.object({ weekday: z.number().int().min(1).max(7), slots: z.array(slot) })).min(1),
+  }),
+});
+
+export const collections = { news, matches, closures, schedules };

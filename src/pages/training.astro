@@ -3,11 +3,14 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import TrainingWeek from '../components/TrainingWeek.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
+import HolidayPlan from '../components/HolidayPlan.astro';
 import { getClosures } from '../lib/closures';
+import { getPlans } from '../lib/schedules';
 import training from '../data/training.json';
 import site from '../data/site.json';
 const h = site.hall;
 const closures = await getClosures();
+const plans = await getPlans();
 ---
 <Base title="Training" active="training" description="Trainingszeiten der TSG Badminton in der Glückaufhalle Sprockhövel – montags, donnerstags und freitags.">
   <PageHero eyebrow="Mitspielen" title="Trainingszeiten" intro={training.intro[0]} />
@@ -17,14 +20,16 @@ const closures = await getClosures();
         {training.intro.slice(1).map((p) => <p>{p}</p>)}
       </div>
       <ClosureNotice closures={closures} variant="inline" />
+      <HolidayPlan plans={plans} variant="hint" href="#ferien" />
       <TrainingWeek />
       <ul class="legend reveal">
         <li class="l-jugend">Jugend &amp; Schüler</li><li class="l-hobby">Hobby</li><li class="l-team">Mannschaft</li>
       </ul>
+      <HolidayPlan plans={plans} />
       {closures.length > 0 && (
         <div class="closures" id="ausfaelle" data-closures-section>
           <h2>Trainingsausfälle</h2>
-          <ClosureNotice closures={closures} variant="list" days={0} />
+          <ClosureNotice closures={closures} variant="list" days={0} plans={plans} />
         </div>
       )}
     </div>

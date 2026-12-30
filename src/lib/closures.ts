@@ -1,6 +1,7 @@
 /** Training closures ("kein Training") – dates are local dates in Europe/Berlin (YYYY-MM-DD). */
 import { getCollection } from 'astro:content';
 import training from '../data/training.json';
+import { type Plan, daysOn } from './schedules';
 
 export interface Closure { id: string; from: string; to: string; reason?: string }
 
@@ -18,11 +19,11 @@ export const fmtDay = (iso: string) => long.format(utc(iso));
 /** "am Freitag, 25.12.2026" / "vom Donnerstag, 24.12.2026 bis Mittwoch, 06.01.2027" */
 export const rangeText = (c: Closure) => (c.from === c.to ? `am ${fmtDay(c.from)}` : `vom ${fmtDay(c.from)} bis ${fmtDay(c.to)}`);
 
-/** Training sessions that fall into the closure, e.g. "Fr., 25.12." */
-export function affectedDays(c: Closure): string[] {
-  const weekdays = new Set(training.days.map((d) => d.weekday % 7));
+/** Training sessions that fall into the closure, e.g. "Fr., 25.12." – a holiday plan replaces the normal days. */
+export function affectedDays(c: Closure, plans: Plan[] = []): string[] {
   const out: string[] = [];
   for (let d = c.from; d <= c.to && out.length < 40; d = addDays(d, 1)) {
+    const weekdays = new Set(daysOn(d, plans, training.days).map((x) => x.weekday % 7));
     if (weekdays.has(utc(d).getUTCDay())) out.push(short.format(utc(d)));
   }
   return out;

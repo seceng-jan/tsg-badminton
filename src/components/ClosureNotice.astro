@@ -5,8 +5,9 @@
  * so the notice appears and disappears on time even between site builds.
  */
 import { type Closure, NOTICE_DAYS, addDays, berlinToday, rangeText, affectedDays } from '../lib/closures';
-interface Props { closures: Closure[]; variant?: 'hero' | 'inline' | 'list'; days?: number }
-const { closures, variant = 'inline', days = NOTICE_DAYS } = Astro.props;
+import type { Plan } from '../lib/schedules';
+interface Props { closures: Closure[]; variant?: 'hero' | 'inline' | 'list'; days?: number; plans?: Plan[] }
+const { closures, variant = 'inline', days = NOTICE_DAYS, plans = [] } = Astro.props;
 const today = berlinToday();
 const visible = (c: Closure) => today <= c.to && (!days || today >= addDays(c.from, -days));
 const anyVisible = closures.some(visible);
@@ -16,7 +17,7 @@ const anyVisible = closures.some(visible);
     <div class="clist" data-closures="0" hidden={!anyVisible}>
       <ul>
         {closures.map((c) => {
-          const hit = affectedDays(c);
+          const hit = affectedDays(c, plans);
           return (
             <li data-closure data-from={c.from} data-to={c.to} hidden={!visible(c)}>
               <p class="clist__when">Kein Training {rangeText(c)}</p>

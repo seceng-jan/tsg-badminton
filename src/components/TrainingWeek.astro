@@ -1,9 +1,12 @@
 ---
 import training from '../data/training.json';
+import { WEEKDAY_NAMES, type PlanDay } from '../lib/schedules';
+interface Props { days?: (PlanDay & { day?: string })[] }
+const days = (Astro.props.days ?? training.days).map((d) => ({ ...d, day: d.day ?? WEEKDAY_NAMES[d.weekday] }));
 const tagLabel: Record<string, string> = { jugend: 'Jugend', hobby: 'Hobby', team: 'Mannschaft' };
 ---
 <div class="week">
-  {training.days.map((d, i) => (
+  {days.map((d, i) => (
     <div class="day reveal" style={`--d:${i * 50}ms`}>
       <h3>{d.day}</h3>
       <ul>

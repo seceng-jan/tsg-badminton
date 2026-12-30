@@ -1,0 +1,73 @@
+---
+/**
+ * Changed training times (e.g. summer holidays), shown below the normal plan from
+ * PLAN_NOTICE_DAYS before the period until it ends. Visibility is re-checked in the
+ * browser (ui.ts, same mechanism as the closures), so it switches on time between builds.
+ *   variant "full": the plan itself · variant "hint": a short line linking to it
+ */
+import TrainingWeek from './TrainingWeek.astro';
+import { type Plan, PLAN_NOTICE_DAYS, WEEKDAY_NAMES, planRange, planRangeShort } from '../lib/schedules';
+import { addDays, berlinToday } from '../lib/closures';
+import training from '../data/training.json';
+interface Props { plans: Plan[]; variant?: 'full' | 'hint'; href?: string }
+const { plans, variant = 'full', href = '/training/#ferien' } = Astro.props;
+const today = berlinToday();
+const visible = (p: Plan) => today <= p.to && today >= addDays(p.from, -PLAN_NOTICE_DAYS);
+const anyVisible = plans.some(visible);
+const normal = new Set(training.days.map((d) => d.weekday));
+const dropped = (p: Plan) => [...normal].filter((w) => !p.days.some((d) => d.weekday === w)).map((w) => WEEKDAY_NAMES[w]);
+---
+{plans.length > 0 && (
+  variant === 'hint' ? (
+    <div class="phint" data-closures={PLAN_NOTICE_DAYS} hidden={!anyVisible}>
+      {plans.map((p) => (
+        <a href={href} class="phint__item" data-closure data-from={p.from} data-to={p.to} hidden={!visible(p)}>
+          <strong>{p.title} {planRangeShort(p)}:</strong> geänderte Trainingszeiten <span aria-hidden="true">↓</span>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <div class="plans" id="ferien" data-closures={PLAN_NOTICE_DAYS} hidden={!anyVisible}>
+      {plans.map((p) => {
+        const off = dropped(p);
+        return (
+          <section class="plan" data-closure data-from={p.from} data-to={p.to} hidden={!visible(p)} aria-labelledby={`plan-${p.id}`}>
+            <header class="plan__head">
+              <p class="eyebrow">Geänderte Trainingszeiten</p>
+              <h2 id={`plan-${p.id}`}>{p.title}</h2>
+              <p class="plan__when">{planRange(p)}</p>
+            </header>
+            {p.note && <p class="plan__note">{p.note}</p>}
+            <TrainingWeek days={p.days} />
+            <p class="plan__meta">
+              <span>
+                In diesem Zeitraum gelten nur diese Zeiten
+                {off.length > 0 && <> – {off.length === 1 ? 'am' : 'an den Tagen'} {off.join(', ').replace(/, ([^,]*)$/, ' und $1')} ist kein Training</>}.
+              </span>
+              <span class="plan__id">{p.id}</span>
+            </p>
+          </section>
+        );
+      })}
+    </div>
+  )
+)}
+
+<style>
+  [hidden] { display: none !important; }
+  .phint { display: grid; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .phint__item { justify-self: start; display: inline-flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; padding: 0.55rem 1rem;
+    border-radius: 999px; background: var(--tint); border: 1px solid var(--line); color: var(--navy-deep); text-decoration: none; font-size: 0.95rem; transition: border-color 0.2s; }
+  .phint__item:hover { border-color: var(--gold); color: var(--navy-deep); }
+  .phint__item strong { font-weight: 700; }
+
+  .plans { margin-top: 3.2rem; display: grid; gap: 3rem; scroll-margin-top: 6rem; }
+  .plan { padding-top: 1.6rem; border-top: 3px solid var(--gold); }
+  .plan__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.1rem; margin-bottom: 1.3rem; }
+  .plan__head .eyebrow { flex-basis: 100%; margin: 0; }
+  .plan__head h2 { font-size: 1.9rem; margin: 0; }
+  .plan__when { margin: 0; font: 700 1.15rem/1.3 var(--display); color: var(--navy); font-variant-numeric: tabular-nums; }
+  .plan__note { max-width: 70ch; margin: -0.4rem 0 1.6rem; font-weight: 600; }
+  .plan__meta { margin: 1.2rem 0 0; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .plan__id { font-size: 0.75rem; letter-spacing: 0.06em; }
+</style>
