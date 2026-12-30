@@ -39,6 +39,19 @@
       },
       {
        "pos": 3,
+       "team": "VfL Bochum Badminton 1",
+       "own": false,
+       "played": 7,
+       "points": "8:6",
+       "won": 3,
+       "draw": 2,
+       "lost": 2,
+       "games": "34:22",
+       "sets": "74:52",
+       "zone": null
+      },
+      {
+       "pos": 4,
        "team": "BC Hohenlimburg 4",
        "own": false,
        "played": 7,
@@ -51,29 +64,16 @@
        "zone": null
       },
       {
-       "pos": 4,
+       "pos": 5,
        "team": "TV Bochum-Brenschede 1",
        "own": false,
        "played": 7,
-       "points": "8:6",
-       "won": 3,
-       "draw": 2,
-       "lost": 2,
-       "games": "25:31",
-       "sets": "59:68",
-       "zone": null
-      },
-      {
-       "pos": 5,
-       "team": "VfL Bochum Badminton 1",
-       "own": false,
-       "played": 7,
        "points": "7:7",
-       "won": 3,
-       "draw": 1,
-       "lost": 3,
-       "games": "33:23",
-       "sets": "72:54",
+       "won": 2,
+       "draw": 3,
+       "lost": 2,
+       "games": "24:32",
+       "sets": "57:70",
        "zone": null
       },
       {
@@ -25915,5 +25915,5 @@
   "066F2F48-EF43-47A8-999F-A2021BE81D09:4780": "S1106"
  },
  "nextId": 1107,
- "updated": "2026-12-21T11:36:05+00:00"
+ "updated": "2026-12-30T05:28:25+00:00"
 }
